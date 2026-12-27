@@ -1112,6 +1112,11 @@
       background: linear-gradient(180deg, var(--paid-card-grad-top) 0%, var(--paid-card-grad-bot) 100%);
     }
 
+    .apt-card.partial-only {
+      border-color: var(--amber-border);
+      background: var(--card);
+    }
+
     .apt-card.full-paid {
       border-color: var(--primary);
       background: var(--paid-bg);
@@ -1159,6 +1164,12 @@
       color: var(--paid-text);
     }
 
+    .apt-card.partial-only .apt-months-pill,
+    .apt-months-pill.has-partial {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
     .apt-card.full-paid .apt-months-pill {
       background: var(--btn-grad-start);
       color: var(--primary-on);
@@ -1201,6 +1212,14 @@
 
     .apt-card.has-paid .apt-status-dot {
       background: var(--status-dot-live);
+    }
+
+    .apt-card.partial-only .apt-status-dot {
+      background: var(--amber);
+    }
+
+    .apt-card.partial-only .apt-paid-amount {
+      color: var(--amber-text);
     }
 
     /* --- Apartment Detail View --- */
@@ -1483,12 +1502,28 @@
       border-color: var(--primary);
     }
 
+    .month-tile.partial {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+    }
+
     .month-check {
       width: 22px;
       height: 22px;
       border-radius: 50%;
       background: var(--btn-grad-start);
       color: var(--primary-on);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .month-partial-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: var(--on-brand);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1503,6 +1538,42 @@
 
     .month-tile.paid .month-name {
       color: var(--paid-heading);
+    }
+
+    .month-tile.partial .month-name {
+      color: var(--amber-text);
+    }
+
+    .month-partial-amt {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--amber-text);
+    }
+
+    .month-partial-rem {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .partial-entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 0 0 14px;
+    }
+
+    .partial-entry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
     .month-price {
@@ -2783,7 +2854,7 @@
 
         <form id="custom-pay-form" novalidate>
           <div class="custom-pay-row">
-            <input id="custom-pay-input" class="field-input ltr-input" type="tel" inputmode="numeric" dir="ltr" placeholder="مبلغ آخر (مضاعفات 200)" />
+            <input id="custom-pay-input" class="field-input ltr-input" type="tel" inputmode="numeric" dir="ltr" placeholder="أي مبلغ (مثال: 100 أو 300)" />
             <button type="submit" id="custom-pay-btn" class="btn btn-primary btn-pad-x">
               تسجيل
             </button>
@@ -2887,6 +2958,28 @@
       <div class="modal-actions">
         <button type="button" id="confirm-ok-btn" class="btn btn-danger">تأكيد</button>
         <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">تراجع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === MODAL: PARTIAL MONTH ACTIONS === -->
+  <div id="modal-partial-month" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="partial-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="partial-modal-title" class="modal-title">تفاصيل الدفع الجزئي</h3>
+        <button type="button" id="partial-close-btn" class="modal-close" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <p id="partial-modal-desc" class="modal-desc"></p>
+      <div id="partial-entries-list" class="partial-entries-list"></div>
+      <div class="btn-stack">
+        <button type="button" id="partial-complete-btn" class="btn btn-primary btn-full">استكمال المتبقي</button>
+        <button type="button" id="partial-cancel-pay-btn" class="btn btn-danger-soft btn-full">إلغاء الدفع الجزئي</button>
+        <button type="button" id="partial-dismiss-btn" class="btn btn-secondary btn-full">إغلاق</button>
       </div>
     </div>
   </div>
@@ -3055,6 +3148,8 @@
       isSavingFirstName: false,
       isSubmittingExpense: false,
       isConfirmBusy: false,
+      isPartialBusy: false,
+      activePartialMonth: null,
       isExportingExcel: false,
       isExportingBackup: false,
       isRestoringBackup: false,
@@ -3273,34 +3368,170 @@
       }
     }
 
+    // Normalizes both legacy flat paid months and new partial `entries[]` months into one shape
+    function getMonthPaymentInfo(rawMonth, fee = getMonthlyFee()) {
+      const empty = {
+        paidAmount: 0,
+        remaining: roundMoney(fee),
+        status: "unpaid",
+        isFull: false,
+        isPartial: false,
+        entries: [],
+        method: null,
+        adminName: "",
+        adminUid: "",
+        paidAt: null,
+        methodsCount: 0
+      };
+      if (!rawMonth || typeof rawMonth !== "object") return empty;
+
+      const entries = [];
+      if (Array.isArray(rawMonth.entries) && rawMonth.entries.length > 0) {
+        for (const e of rawMonth.entries) {
+          if (!e || typeof e !== "object") continue;
+          const amt = safePositiveNumber(e.amount, 0);
+          if (amt <= 0) continue;
+          entries.push({
+            amount: roundMoney(amt),
+            method: ALLOWED_METHODS.has(e.method) ? e.method : "cash",
+            adminName: String(e.adminName || "أدمن"),
+            adminUid: String(e.adminUid || ""),
+            paidAt: e.paidAt || null
+          });
+        }
+      }
+
+      let paidAmount = 0;
+      if (entries.length > 0) {
+        paidAmount = roundMoney(entries.reduce((sum, e) => sum + e.amount, 0));
+      } else {
+        // Legacy flat document compatibility (no `entries` array)
+        const legacyAmt = rawMonth.paid === true
+          ? safePositiveNumber(rawMonth.amount, fee)
+          : safePositiveNumber(rawMonth.amount, 0);
+        if (legacyAmt > 0) {
+          paidAmount = roundMoney(legacyAmt);
+          entries.push({
+            amount: paidAmount,
+            method: ALLOWED_METHODS.has(rawMonth.method) ? rawMonth.method : "cash",
+            adminName: String(rawMonth.adminName || "أدمن"),
+            adminUid: String(rawMonth.adminUid || ""),
+            paidAt: rawMonth.paidAt || null
+          });
+        }
+      }
+
+      if (paidAmount <= 0) return empty;
+
+      const lastEntry = entries[entries.length - 1];
+      const methodsSet = new Set(entries.map((e) => e.method));
+      const isFull = paidAmount >= fee;
+      const isPartial = !isFull;
+
+      return {
+        paidAmount,
+        remaining: roundMoney(Math.max(0, fee - paidAmount)),
+        status: isFull ? "full" : "partial",
+        isFull,
+        isPartial,
+        entries,
+        method: ALLOWED_METHODS.has(rawMonth.method) ? rawMonth.method : lastEntry.method,
+        adminName: String(rawMonth.adminName || lastEntry.adminName || "أدمن"),
+        adminUid: String(rawMonth.adminUid || lastEntry.adminUid || ""),
+        paidAt: rawMonth.paidAt || lastEntry.paidAt || null,
+        methodsCount: methodsSet.size
+      };
+    }
+
+    // Allocates any positive EGP amount chronologically across incomplete months of the year
+    function computeRolloverPlan(payments, amount, year = getStartYear(), fee = getMonthlyFee()) {
+      const yearMonths = getYearMonths(year);
+      let left = roundMoney(amount);
+      let totalRemainingYear = 0;
+      const allocations = [];
+
+      for (const m of yearMonths) {
+        const info = getMonthPaymentInfo(payments?.[m.key], fee);
+        if (info.remaining <= 0) continue;
+        totalRemainingYear = roundMoney(totalRemainingYear + info.remaining);
+
+        if (left <= 0) continue;
+        const added = roundMoney(Math.min(left, info.remaining));
+        const newTotal = roundMoney(info.paidAmount + added);
+        allocations.push({
+          month: m,
+          existingInfo: info,
+          addedAmount: added,
+          newTotal,
+          completesMonth: newTotal >= fee,
+          remainingAfter: roundMoney(Math.max(0, fee - newTotal))
+        });
+        left = roundMoney(left - added);
+      }
+
+      if (left > 0) {
+        return { ok: false, reason: "exceeds_cap", maxAllowed: totalRemainingYear, allocations: [] };
+      }
+
+      return { ok: true, allocations, totalAllocated: roundMoney(amount) };
+    }
+
+    function formatRolloverSummary(allocations, fee = getMonthlyFee()) {
+      return allocations
+        .map((a) => {
+          if (a.completesMonth) {
+            return a.existingInfo.isPartial
+              ? `${a.month.label} (استكمال ${formatMoney(a.addedAmount)} ← مكتمل)`
+              : `${a.month.label} (مكتمل)`;
+          }
+          return `${a.month.label} (جزئي ${formatMoney(a.newTotal)}/${formatMoney(fee)})`;
+        })
+        .join("، ");
+    }
+
     function getApartmentYearStats(apt) {
       const year = getStartYear();
       const fee = getMonthlyFee();
       const yearMonths = getYearMonths(year);
       const payments = apt.payments || {};
 
-      let paidMonthsCount = 0;
+      let fullMonthsCount = 0;
+      let partialMonthsCount = 0;
       let paidAmountYear = 0;
-      const unpaidMonths = [];
+      let firstIncomplete = null;
 
       for (const m of yearMonths) {
-        const entry = payments[m.key];
-        if (entry && entry.paid === true) {
-          paidMonthsCount += 1;
-          paidAmountYear += safePositiveNumber(entry.amount, fee);
+        const info = getMonthPaymentInfo(payments[m.key], fee);
+        paidAmountYear += info.paidAmount;
+        if (info.isFull) {
+          fullMonthsCount += 1;
         } else {
-          unpaidMonths.push(m);
+          if (info.isPartial) partialMonthsCount += 1;
+          if (!firstIncomplete) {
+            firstIncomplete = {
+              ...m,
+              isPartial: info.isPartial,
+              paidAmount: info.paidAmount,
+              remaining: info.remaining
+            };
+          }
         }
       }
 
-      const remainingMonths = 12 - paidMonthsCount;
+      const roundedPaid = roundMoney(paidAmountYear);
+      const remainingAmount = roundMoney(Math.max(0, 12 * fee - roundedPaid));
+      const remainingMonths = 12 - fullMonthsCount;
+
       return {
-        paidMonthsCount,
-        paidAmountYear: roundMoney(paidAmountYear),
+        fullMonthsCount,
+        paidMonthsCount: fullMonthsCount,
+        partialMonthsCount,
+        paidAmountYear: roundedPaid,
         remainingMonths,
-        remainingAmount: roundMoney(remainingMonths * fee),
-        unpaidMonths,
-        firstUnpaid: unpaidMonths[0] || null
+        remainingAmount,
+        hasAnyPayment: roundedPaid > 0,
+        firstIncomplete,
+        firstUnpaid: firstIncomplete
       };
     }
 
@@ -3311,6 +3542,7 @@
 
       let totalCollected = 0;
       let totalPaidMonths = 0;
+      let totalPartialMonths = 0;
       let totalInstapay = 0;
       let totalWallet = 0;
       let totalCash = 0;
@@ -3319,14 +3551,21 @@
       for (const apt of state.apartments) {
         const payments = apt.payments || {};
         let hasPaidThisYear = false;
-        for (const [key, entry] of Object.entries(payments)) {
-          if (!entry || entry.paid !== true) continue;
-          const amt = safePositiveNumber(entry.amount, fee);
-          totalCollected += amt;
-          totalPaidMonths += 1;
-          if (entry.method === "instapay") totalInstapay += amt;
-          else if (entry.method === "wallet") totalWallet += amt;
-          else if (entry.method === "cash") totalCash += amt;
+        for (const [key, rawEntry] of Object.entries(payments)) {
+          const info = getMonthPaymentInfo(rawEntry, fee);
+          if (info.paidAmount <= 0) continue;
+
+          totalCollected += info.paidAmount;
+          if (info.isFull) totalPaidMonths += 1;
+          else if (info.isPartial) totalPartialMonths += 1;
+
+          // Credit each payment entry to its exact method for split-paid months
+          for (const e of info.entries) {
+            if (e.method === "instapay") totalInstapay += e.amount;
+            else if (e.method === "wallet") totalWallet += e.amount;
+            else if (e.method === "cash") totalCash += e.amount;
+          }
+
           if (key.startsWith(yearPrefix)) hasPaidThisYear = true;
         }
         if (hasPaidThisYear) apartmentsPaidCount += 1;
@@ -3338,6 +3577,7 @@
         currentBalance: roundMoney(totalCollected - totalExpenses),
         totalCollected: roundMoney(totalCollected),
         totalPaidMonths,
+        totalPartialMonths,
         totalExpenses: roundMoney(totalExpenses),
         totalInstapay: roundMoney(totalInstapay),
         totalWallet: roundMoney(totalWallet),
@@ -3588,6 +3828,7 @@
       closeApartmentDetail(false);
       closeExpenseModal(true);
       closeConfirmModal(true);
+      closePartialMonthModal(true);
       hideDisplayNameModal();
       switchTab("apartments");
     }
@@ -3844,120 +4085,251 @@
       };
     }
 
-    // Builds Firestore dot-notation updates (`payments.2027-XX`) so concurrent edits never collide
-    function buildPaymentDotUpdates(monthsList, fee, method) {
-      const updates = {};
-      for (const m of monthsList) {
-        updates[`payments.${m.key}`] = {
-          paid: true,
-          amount: fee,
-          method,
-          adminName: state.adminName || "أدمن",
-          adminUid: state.user.uid,
-          paidAt: serverTimestamp()
-        };
-      }
-      return updates;
+    function normalizeEntryTimestampForArray(ts) {
+      if (!ts) return null;
+      if (typeof ts.toDate === "function") return ts.toDate().toISOString();
+      if (ts instanceof Date) return Number.isNaN(ts.getTime()) ? null : ts.toISOString();
+      return typeof ts === "string" ? ts : null;
     }
 
-    async function commitPaymentAtomic(aptRef, logRef, monthsList, dotUpdates, logPayload, totalAmt, aptNumber) {
-      if (!navigator.onLine) {
-        const batch = writeBatch(db);
-        batch.update(aptRef, dotUpdates);
-        batch.set(logRef, logPayload);
-        await commitWriteSafely(
-          batch.commit(),
-          `تم تسجيل ${formatMoney(totalAmt)} ج.م محلياً — ستتم المزامنة فور عودة الإنترنت`
-        );
-        return;
-      }
+    // Preserves legacy flat fields alongside `entries[]`; never places serverTimestamp() inside arrays
+    function buildUpdatedMonthPayload(existingInfo, addedAmount, method, fee, nowIso = new Date().toISOString()) {
+      const priorEntries = existingInfo.entries.map((e) => ({
+        amount: roundMoney(e.amount),
+        method: ALLOWED_METHODS.has(e.method) ? e.method : "cash",
+        adminName: String(e.adminName || "أدمن"),
+        adminUid: String(e.adminUid || ""),
+        paidAt: normalizeEntryTimestampForArray(e.paidAt)
+      }));
 
-      await runTransaction(db, async (tx) => {
-        const snap = await tx.get(aptRef);
-        if (!snap.exists()) {
-          throw Object.assign(new Error("NOT_FOUND"), { customCode: "NOT_FOUND" });
-        }
-        const currentPayments = snap.data()?.payments || {};
-        const conflict = monthsList.find((m) => currentPayments[m.key]?.paid === true);
-        if (conflict) {
-          throw Object.assign(new Error("ALREADY_PAID"), {
-            customCode: "ALREADY_PAID",
-            monthLabel: conflict.label
-          });
-        }
-        tx.update(aptRef, dotUpdates);
-        tx.set(logRef, logPayload);
-      });
-      showToast(`تم تسجيل ${formatMoney(totalAmt)} ج.م لشقة ${aptNumber} ✓`, "success");
+      const newEntry = {
+        amount: roundMoney(addedAmount),
+        method,
+        adminName: state.adminName || "أدمن",
+        adminUid: state.user.uid,
+        paidAt: nowIso
+      };
+
+      const newTotal = roundMoney(existingInfo.paidAmount + addedAmount);
+      return {
+        paid: newTotal >= fee,
+        amount: newTotal,
+        method,
+        adminName: state.adminName || "أدمن",
+        adminUid: state.user.uid,
+        paidAt: serverTimestamp(),
+        entries: [...priorEntries, newEntry]
+      };
     }
 
-    async function markMonthsPaid(aptNumber, monthsList, triggerBtn = null) {
-      if (!monthsList.length || !state.user || isApartmentBusy(aptNumber)) return false;
+    function setPaymentButtonLoading(triggerBtn, active, savedHtml) {
+      if (!triggerBtn) return "";
+      if (active) {
+        const origHtml = triggerBtn.innerHTML;
+        triggerBtn.dataset.loading = "1";
+        triggerBtn.innerHTML = `<span class="spinner ${triggerBtn.classList.contains("btn-mint") ? "dark" : ""}"></span>`;
+        return origHtml;
+      }
+      delete triggerBtn.dataset.loading;
+      triggerBtn.innerHTML = savedHtml;
+      return savedHtml;
+    }
 
+    async function recordRolloverPayment(aptNumber, amount, triggerBtn = null) {
+      const parsedAmount = roundMoney(amount);
+      if (!state.user || parsedAmount <= 0 || isApartmentBusy(aptNumber)) return false;
+
+      const apt = state.apartments.find((a) => a.number === aptNumber);
+      if (!apt) return false;
+
+      const year = getStartYear();
       const fee = getMonthlyFee();
       const method = ALLOWED_METHODS.has(state.selectedMethod) ? state.selectedMethod : "instapay";
       const lockKey = `${aptNumber}:tx`;
-      state.busyKeys.add(lockKey);
-      monthsList.forEach((m) => state.busyKeys.add(`${aptNumber}:${m.key}`));
 
-      let origBtnHtml = "";
-      if (triggerBtn) {
-        origBtnHtml = triggerBtn.innerHTML;
-        triggerBtn.dataset.loading = "1";
-        triggerBtn.innerHTML = `<span class="spinner ${triggerBtn.classList.contains("btn-mint") ? "dark" : ""}"></span>`;
-      }
+      state.busyKeys.add(lockKey);
+      const origBtnHtml = setPaymentButtonLoading(triggerBtn, true, "");
       renderApartmentDetail();
 
-      const totalAmt = roundMoney(monthsList.length * fee);
-      const monthsText = monthsList.map((m) => m.label).join("، ");
-      const logMsg = monthsList.length === 1
-        ? `تحصيل شهر ${monthsText} من شقة ${aptNumber}`
-        : `تحصيل ${monthsList.length} شهور (${monthsText}) من شقة ${aptNumber}`;
+      const aptRef = doc(db, "apartments", String(aptNumber));
+      const logRef = doc(collection(db, "logs"));
+      const nowIso = new Date().toISOString();
 
       try {
-        await commitPaymentAtomic(
-          doc(db, "apartments", String(aptNumber)),
-          doc(collection(db, "logs")),
-          monthsList,
-          buildPaymentDotUpdates(monthsList, fee, method),
-          buildLogPayload({ type: "payment", message: logMsg, amount: totalAmt, method, apartmentNumber: aptNumber }),
-          totalAmt,
-          aptNumber
+        if (navigator.onLine) {
+          let appliedPlan = null;
+          await runTransaction(db, async (tx) => {
+            const snap = await tx.get(aptRef);
+            if (!snap.exists()) {
+              throw Object.assign(new Error("NOT_FOUND"), { customCode: "NOT_FOUND" });
+            }
+            const livePayments = snap.data()?.payments || {};
+            const plan = computeRolloverPlan(livePayments, parsedAmount, year, fee);
+            if (!plan.ok) {
+              throw Object.assign(new Error("EXCEEDS_CAP"), {
+                customCode: "EXCEEDS_CAP",
+                maxAllowed: plan.maxAllowed
+              });
+            }
+            const updates = {};
+            for (const alloc of plan.allocations) {
+              updates[`payments.${alloc.month.key}`] = buildUpdatedMonthPayload(
+                alloc.existingInfo, alloc.addedAmount, method, fee, nowIso
+              );
+            }
+            const summaryText = formatRolloverSummary(plan.allocations, fee);
+            const logMsg = `تحصيل ${formatMoney(parsedAmount)} ج.م من شقة ${aptNumber} — ${summaryText}`;
+            tx.update(aptRef, updates);
+            tx.set(logRef, buildLogPayload({
+              type: "payment", message: logMsg, amount: parsedAmount, method, apartmentNumber: aptNumber
+            }));
+            appliedPlan = plan;
+          });
+          showToast(`تم تسجيل ${formatMoney(parsedAmount)} ج.م لشقة ${aptNumber} ✓`, "success");
+          return Boolean(appliedPlan);
+        }
+
+        const plan = computeRolloverPlan(apt.payments, parsedAmount, year, fee);
+        if (!plan.ok) {
+          showToast(`الحد الأقصى المتبقي للشقة في ${year} هو ${formatMoney(plan.maxAllowed)} ج.م`, "warning");
+          return false;
+        }
+        const updates = {};
+        for (const alloc of plan.allocations) {
+          updates[`payments.${alloc.month.key}`] = buildUpdatedMonthPayload(
+            alloc.existingInfo, alloc.addedAmount, method, fee, nowIso
+          );
+        }
+        const batch = writeBatch(db);
+        batch.update(aptRef, updates);
+        batch.set(logRef, buildLogPayload({
+          type: "payment",
+          message: `تحصيل ${formatMoney(parsedAmount)} ج.م من شقة ${aptNumber} — ${formatRolloverSummary(plan.allocations, fee)}`,
+          amount: parsedAmount,
+          method,
+          apartmentNumber: aptNumber
+        }));
+        await commitWriteSafely(
+          batch.commit(),
+          `تم تسجيل ${formatMoney(parsedAmount)} ج.م محلياً — ستتم المزامنة فور عودة الإنترنت`
         );
         return true;
       } catch (err) {
-        if (err?.customCode === "ALREADY_PAID") {
-          showToast(`شهر ${err.monthLabel} مسجل كمدفوع بالفعل بواسطة أدمن آخر`, "warning");
+        if (err?.customCode === "EXCEEDS_CAP") {
+          showToast(`الحد الأقصى المتبقي للشقة في ${year} هو ${formatMoney(err.maxAllowed)} ج.م`, "warning");
         } else {
-          console.error("Mark paid error:", err);
+          console.error("Rollover payment error:", err);
           showToast("تعذر تسجيل الدفعة، تأكد من الاتصال وحاول مرة أخرى", "error");
         }
         return false;
       } finally {
         state.busyKeys.delete(lockKey);
-        monthsList.forEach((m) => state.busyKeys.delete(`${aptNumber}:${m.key}`));
-        if (triggerBtn) {
-          delete triggerBtn.dataset.loading;
-          triggerBtn.innerHTML = origBtnHtml;
-        }
+        setPaymentButtonLoading(triggerBtn, false, origBtnHtml);
         if (state.selectedAptNumber === aptNumber) renderApartmentDetail();
       }
     }
 
-    async function unmarkMonthPaid(aptNumber, monthObj, previousEntry) {
+    async function paySpecificMonthRemaining(aptNumber, monthObj, triggerBtn = null) {
+      if (!state.user || isApartmentBusy(aptNumber)) return false;
+
+      const apt = state.apartments.find((a) => a.number === aptNumber);
+      if (!apt) return false;
+
+      const fee = getMonthlyFee();
+      const method = ALLOWED_METHODS.has(state.selectedMethod) ? state.selectedMethod : "instapay";
+      const lockKey = `${aptNumber}:${monthObj.key}`;
+
+      state.busyKeys.add(lockKey);
+      const origBtnHtml = setPaymentButtonLoading(triggerBtn, true, "");
+      renderApartmentDetail();
+
+      const aptRef = doc(db, "apartments", String(aptNumber));
+      const logRef = doc(collection(db, "logs"));
+      const nowIso = new Date().toISOString();
+
+      try {
+        let paidAmt = 0;
+        if (navigator.onLine) {
+          await runTransaction(db, async (tx) => {
+            const snap = await tx.get(aptRef);
+            if (!snap.exists()) {
+              throw Object.assign(new Error("NOT_FOUND"), { customCode: "NOT_FOUND" });
+            }
+            const info = getMonthPaymentInfo(snap.data()?.payments?.[monthObj.key], fee);
+            if (info.remaining <= 0) {
+              throw Object.assign(new Error("ALREADY_PAID"), { customCode: "ALREADY_PAID" });
+            }
+            paidAmt = info.remaining;
+            const logMsg = info.isPartial
+              ? `استكمال شهر ${monthObj.label} (${formatMoney(paidAmt)} ج.م) لشقة ${aptNumber}`
+              : `تحصيل شهر ${monthObj.label} من شقة ${aptNumber}`;
+            tx.update(aptRef, {
+              [`payments.${monthObj.key}`]: buildUpdatedMonthPayload(info, paidAmt, method, fee, nowIso)
+            });
+            tx.set(logRef, buildLogPayload({
+              type: "payment", message: logMsg, amount: paidAmt, method, apartmentNumber: aptNumber
+            }));
+          });
+          showToast(`تم تسجيل ${formatMoney(paidAmt)} ج.م لشهر ${monthObj.label} ✓`, "success");
+        } else {
+          const info = getMonthPaymentInfo(apt.payments?.[monthObj.key], fee);
+          if (info.remaining <= 0) {
+            showToast(`شهر ${monthObj.label} مكتمل بالفعل`, "warning");
+            return false;
+          }
+          paidAmt = info.remaining;
+          const batch = writeBatch(db);
+          batch.update(aptRef, {
+            [`payments.${monthObj.key}`]: buildUpdatedMonthPayload(info, paidAmt, method, fee, nowIso)
+          });
+          batch.set(logRef, buildLogPayload({
+            type: "payment",
+            message: info.isPartial
+              ? `استكمال شهر ${monthObj.label} (${formatMoney(paidAmt)} ج.م) لشقة ${aptNumber}`
+              : `تحصيل شهر ${monthObj.label} من شقة ${aptNumber}`,
+            amount: paidAmt,
+            method,
+            apartmentNumber: aptNumber
+          }));
+          await commitWriteSafely(
+            batch.commit(),
+            `تم تسجيل ${formatMoney(paidAmt)} ج.م محلياً — ستتم المزامنة فور عودة الإنترنت`
+          );
+        }
+        return true;
+      } catch (err) {
+        if (err?.customCode === "ALREADY_PAID") {
+          showToast(`شهر ${monthObj.label} مسجل كمكتمل بالفعل بواسطة أدمن آخر`, "warning");
+        } else {
+          console.error("Pay specific month error:", err);
+          showToast("تعذر تسجيل الدفعة، تأكد من الاتصال وحاول مرة أخرى", "error");
+        }
+        return false;
+      } finally {
+        state.busyKeys.delete(lockKey);
+        setPaymentButtonLoading(triggerBtn, false, origBtnHtml);
+        if (state.selectedAptNumber === aptNumber) renderApartmentDetail();
+      }
+    }
+
+    async function unmarkMonthPaid(aptNumber, monthObj, previousInfo) {
       if (!state.user || isApartmentBusy(aptNumber)) return;
 
+      const fee = getMonthlyFee();
       const lockKey = `${aptNumber}:${monthObj.key}`;
       state.busyKeys.add(lockKey);
       renderApartmentDetail();
 
       const aptRef = doc(db, "apartments", String(aptNumber));
       const logRef = doc(collection(db, "logs"));
+      const removedAmt = previousInfo?.paidAmount || fee;
       const logPayload = buildLogPayload({
         type: "unmark",
-        message: `إلغاء دفع شهر ${monthObj.label} لشقة ${aptNumber}`,
-        amount: safePositiveNumber(previousEntry?.amount, getMonthlyFee()),
-        method: previousEntry?.method || null,
+        message: previousInfo?.isPartial
+          ? `إلغاء دفع جزئي لشهر ${monthObj.label} (${formatMoney(removedAmt)} ج.م) لشقة ${aptNumber}`
+          : `إلغاء دفع شهر ${monthObj.label} لشقة ${aptNumber}`,
+        amount: removedAmt,
+        method: previousInfo?.method || null,
         apartmentNumber: aptNumber
       });
 
@@ -3966,7 +4338,8 @@
           await runTransaction(db, async (tx) => {
             const snap = await tx.get(aptRef);
             if (!snap.exists()) return;
-            if (!snap.data()?.payments?.[monthObj.key]?.paid) {
+            const liveInfo = getMonthPaymentInfo(snap.data()?.payments?.[monthObj.key], fee);
+            if (liveInfo.paidAmount <= 0) {
               throw Object.assign(new Error("ALREADY_UNPAID"), { customCode: "ALREADY_UNPAID" });
             }
             tx.update(aptRef, { [`payments.${monthObj.key}`]: deleteField() });
@@ -3998,12 +4371,13 @@
     async function handleQuickPay(count, btnEl) {
       const apt = state.apartments.find((a) => a.number === state.selectedAptNumber);
       if (!apt) return;
+      const amount = roundMoney(count * getMonthlyFee());
       const stats = getApartmentYearStats(apt);
-      if (stats.unpaidMonths.length < count) {
-        showToast(`المتبقي في ${getStartYear()} هو ${stats.unpaidMonths.length} شهر فقط`, "warning");
+      if (stats.remainingAmount < amount) {
+        showToast(`المتبقي للشقة في ${getStartYear()} هو ${formatMoney(stats.remainingAmount)} ج.م فقط`, "warning");
         return;
       }
-      await markMonthsPaid(apt.number, stats.unpaidMonths.slice(0, count), btnEl);
+      await recordRolloverPayment(apt.number, amount, btnEl);
     }
 
     async function handleCustomPaySubmit(e) {
@@ -4012,7 +4386,6 @@
       if (!apt) return;
 
       const input = el("custom-pay-input");
-      const fee = getMonthlyFee();
       const stats = getApartmentYearStats(apt);
       const parsed = parseStrictAmount(input.value, { allowDecimals: false });
 
@@ -4020,25 +4393,20 @@
         showToast(
           parsed.reason === "negative"
             ? "لا يمكن إدخال مبلغ سالب"
-            : `أدخل مبلغاً صحيحاً من مضاعفات ${fee} ج.م`,
+            : "أدخل مبلغاً صحيحاً أكبر من صفر",
           "warning"
         );
         return;
       }
-      if (parsed.value % fee !== 0) {
-        showToast(`المبلغ يجب أن يكون من مضاعفات ${fee} ج.م`, "warning");
-        return;
-      }
-      const monthsCount = parsed.value / fee;
-      if (monthsCount > stats.remainingMonths) {
+      if (parsed.value > stats.remainingAmount) {
         showToast(
-          `المبلغ أكبر من المتبقي للشقة في ${getStartYear()} (${formatMoney(stats.remainingAmount)} ج.م)`,
+          `الحد الأقصى المتبقي للشقة في ${getStartYear()} هو ${formatMoney(stats.remainingAmount)} ج.م`,
           "warning"
         );
         return;
       }
 
-      const ok = await markMonthsPaid(apt.number, stats.unpaidMonths.slice(0, monthsCount), el("custom-pay-btn"));
+      const ok = await recordRolloverPayment(apt.number, parsed.value, el("custom-pay-btn"));
       if (ok) {
         input.value = "";
         updateCustomPayHint();
@@ -4317,7 +4685,7 @@
             <div class="substat-box">
               <div class="substat-title">إجمالي التحصيل</div>
               <div class="substat-value income"><span class="num">+${formatMoney(t.totalCollected)}</span> ج.م</div>
-              <div class="substat-meta">${t.totalPaidMonths} شهر مدفوع</div>
+              <div class="substat-meta">${t.totalPaidMonths} شهر مكتمل${t.totalPartialMonths > 0 ? ` • ${t.totalPartialMonths} جزئي` : ""}</div>
             </div>
             <div class="substat-box">
               <div class="substat-title">إجمالي المصروفات</div>
@@ -4344,8 +4712,8 @@
     }
 
     function matchesApartmentFilter(apt, stats, queryText) {
-      if (state.aptFilter === "paid" && stats.paidMonthsCount === 0) return false;
-      if (state.aptFilter === "unpaid" && stats.paidMonthsCount > 0) return false;
+      if (state.aptFilter === "paid" && !stats.hasAnyPayment) return false;
+      if (state.aptFilter === "unpaid" && stats.hasAnyPayment) return false;
       if (!queryText) return true;
 
       const numStr = String(apt.number);
@@ -4354,17 +4722,26 @@
     }
 
     function buildApartmentCardHtml(apt, stats) {
-      const cardClass = stats.paidMonthsCount === 12
+      const cardClass = stats.fullMonthsCount === 12
         ? "apt-card has-paid full-paid"
-        : stats.paidMonthsCount > 0
+        : stats.fullMonthsCount > 0
           ? "apt-card has-paid"
-          : "apt-card";
+          : stats.partialMonthsCount > 0
+            ? "apt-card partial-only"
+            : "apt-card";
+
+      const pillText = stats.partialMonthsCount > 0
+        ? `${stats.fullMonthsCount} / 12 + جزئي`
+        : `${stats.fullMonthsCount} / 12 شهر`;
+      const pillClass = stats.partialMonthsCount > 0 && stats.fullMonthsCount === 0
+        ? "apt-months-pill has-partial"
+        : "apt-months-pill";
 
       return `
         <button type="button" class="${cardClass}" data-apt="${Number(apt.number)}">
           <div class="apt-card-top">
             <span class="apt-num-badge">شقة ${Number(apt.number)}</span>
-            <span class="apt-months-pill">${stats.paidMonthsCount} / 12 شهر</span>
+            <span class="${pillClass}">${pillText}</span>
           </div>
           <div class="apt-owner">${escapeHtml(apt.ownerName)}</div>
           <div class="apt-card-bottom">
@@ -4383,7 +4760,7 @@
       let unpaidCount = 0;
       const enriched = state.apartments.map((apt) => {
         const stats = getApartmentYearStats(apt);
-        if (stats.paidMonthsCount > 0) paidCount += 1;
+        if (stats.hasAnyPayment) paidCount += 1;
         else unpaidCount += 1;
         return { apt, stats };
       });
@@ -4414,22 +4791,30 @@
     }
 
     function renderDetailSummaryCards(stats, year) {
-      const firstUnpaidText = stats.firstUnpaid ? stats.firstUnpaid.label : "مكتمل ✓";
+      const firstInc = stats.firstIncomplete;
+      const firstText = firstInc ? firstInc.label : "مكتمل ✓";
+      const firstSub = firstInc
+        ? (firstInc.isPartial ? `باقي ${formatMoney(firstInc.remaining)} ج.م` : "مستحق")
+        : "سدد السنة";
+      const paidMain = stats.partialMonthsCount > 0
+        ? `${stats.fullMonthsCount} شهر + جزئي`
+        : `${stats.fullMonthsCount} شهر`;
+
       el("detail-summary-row").innerHTML = `
         <div class="stat-mini-card emerald">
           <div class="stat-mini-label">دفع</div>
-          <div class="stat-mini-main">${stats.paidMonthsCount} شهر</div>
+          <div class="stat-mini-main">${paidMain}</div>
           <div class="stat-mini-sub"><span class="num">${formatMoney(stats.paidAmountYear)}</span> ج.م</div>
         </div>
-        <div class="stat-mini-card ${stats.remainingMonths > 0 ? "amber" : "emerald"}">
+        <div class="stat-mini-card ${stats.remainingAmount > 0 ? "amber" : "emerald"}">
           <div class="stat-mini-label">متبقي في ${year}</div>
-          <div class="stat-mini-main">${stats.remainingMonths} شهر</div>
-          <div class="stat-mini-sub"><span class="num">${formatMoney(stats.remainingAmount)}</span> ج.م</div>
+          <div class="stat-mini-main"><span class="num">${formatMoney(stats.remainingAmount)}</span> ج.م</div>
+          <div class="stat-mini-sub">${stats.remainingMonths > 0 ? `${stats.remainingMonths} شهر غير مكتمل` : "مكتمل"}</div>
         </div>
-        <div class="stat-mini-card ${stats.firstUnpaid ? "" : "emerald"}">
-          <div class="stat-mini-label">أول شهر غير مدفوع</div>
-          <div class="stat-mini-main stat-mini-main-sm">${escapeHtml(firstUnpaidText)}</div>
-          <div class="stat-mini-sub">${stats.firstUnpaid ? "مستحق" : "سدد السنة"}</div>
+        <div class="stat-mini-card ${firstInc ? (firstInc.isPartial ? "amber" : "") : "emerald"}">
+          <div class="stat-mini-label">أول شهر غير مكتمل</div>
+          <div class="stat-mini-main stat-mini-main-sm">${escapeHtml(firstText)}</div>
+          <div class="stat-mini-sub">${escapeHtml(firstSub)}</div>
         </div>
       `;
     }
@@ -4437,12 +4822,14 @@
     function renderDetailMonthsGrid(apt, yearMonths, fee, aptBusy) {
       el("detail-months-grid").innerHTML = yearMonths
         .map((m) => {
-          const entry = apt.payments?.[m.key];
-          const isPaid = Boolean(entry && entry.paid === true);
+          const info = getMonthPaymentInfo(apt.payments?.[m.key], fee);
           const isBusy = aptBusy || state.busyKeys.has(`${apt.number}:${m.key}`);
-          if (isPaid) {
-            const methodShort = METHOD_SHORT_LABELS[entry.method] || "مدفوع";
-            const recordedBy = resolveAdminName(entry.adminUid, entry.adminName);
+          const methodShort = info.methodsCount > 1
+            ? "متعدد"
+            : (METHOD_SHORT_LABELS[info.method] || "مدفوع");
+          const recordedBy = resolveAdminName(info.adminUid, info.adminName);
+
+          if (info.isFull) {
             return `
               <button type="button" class="month-tile paid" data-month-key="${escapeHtml(m.key)}" ${isBusy ? "disabled" : ""}>
                 <span class="month-check" aria-hidden="true">
@@ -4454,6 +4841,21 @@
               </button>
             `;
           }
+
+          if (info.isPartial) {
+            return `
+              <button type="button" class="month-tile partial" data-month-key="${escapeHtml(m.key)}" ${isBusy ? "disabled" : ""}>
+                <span class="month-partial-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <span class="month-name">${escapeHtml(m.name)}</span>
+                <span class="month-partial-amt"><span class="num">${formatMoney(info.paidAmount)} / ${formatMoney(fee)}</span></span>
+                <span class="month-partial-rem">باقي <span class="num">${formatMoney(info.remaining)}</span> ج.م</span>
+                <span class="month-admin-tag">${escapeHtml(methodShort)}</span>
+              </button>
+            `;
+          }
+
           return `
             <button type="button" class="month-tile" data-month-key="${escapeHtml(m.key)}" ${isBusy ? "disabled" : ""}>
               <span class="month-name">${escapeHtml(m.name)}</span>
@@ -4489,11 +4891,11 @@
       if (!q2.dataset.loading) q2.textContent = `+ شهرين (${formatMoney(fee * 2)} ج.م)`;
       if (!customBtn.dataset.loading) customBtn.textContent = "تسجيل";
 
-      q1.disabled = aptBusy || stats.remainingMonths < 1;
-      q2.disabled = aptBusy || stats.remainingMonths < 2;
-      customInput.placeholder = `مبلغ آخر (مضاعفات ${fee})`;
-      customInput.disabled = aptBusy || stats.remainingMonths === 0;
-      customBtn.disabled = aptBusy || stats.remainingMonths === 0;
+      q1.disabled = aptBusy || stats.remainingAmount < fee;
+      q2.disabled = aptBusy || stats.remainingAmount < fee * 2;
+      customInput.placeholder = "أي مبلغ (مثال: 100 أو 300)";
+      customInput.disabled = aptBusy || stats.remainingAmount <= 0;
+      customBtn.disabled = aptBusy || stats.remainingAmount <= 0;
       updateCustomPayHint();
 
       document.querySelectorAll("#pay-method-pills .method-pill").forEach((pill) => {
@@ -4515,32 +4917,26 @@
         return;
       }
 
+      const year = getStartYear();
       const fee = getMonthlyFee();
-      const stats = getApartmentYearStats(apt);
       const parsed = parseStrictAmount(raw, { allowDecimals: false });
 
       if (!parsed.ok) {
         hint.textContent = parsed.reason === "negative"
           ? "لا يمكن إدخال مبلغ سالب"
-          : `أدخل مبلغاً صحيحاً من مضاعفات ${fee} ج.م`;
-        hint.className = "custom-pay-hint err";
-        return;
-      }
-      if (parsed.value % fee !== 0) {
-        hint.textContent = `المبلغ يجب أن يكون من مضاعفات ${fee} ج.م`;
-        hint.className = "custom-pay-hint err";
-        return;
-      }
-      const monthsNeeded = parsed.value / fee;
-      if (monthsNeeded > stats.remainingMonths) {
-        hint.textContent = `المتبقي للشقة في ${getStartYear()} هو ${stats.remainingMonths} شهر فقط (${formatMoney(stats.remainingAmount)} ج.م)`;
+          : "أدخل مبلغاً صحيحاً أكبر من صفر";
         hint.className = "custom-pay-hint err";
         return;
       }
 
-      const targetMonths = stats.unpaidMonths.slice(0, monthsNeeded).map((m) => m.name).join("، ");
-      const unitLabel = monthsNeeded === 1 ? "شهر" : monthsNeeded === 2 ? "شهرين" : "شهور";
-      hint.textContent = `يغطي ${monthsNeeded} ${unitLabel}: ${targetMonths}`;
+      const plan = computeRolloverPlan(apt.payments, parsed.value, year, fee);
+      if (!plan.ok) {
+        hint.textContent = `الحد الأقصى المتبقي في ${year} هو ${formatMoney(plan.maxAllowed)} ج.م`;
+        hint.className = "custom-pay-hint err";
+        return;
+      }
+
+      hint.textContent = `التوزيع: ${formatRolloverSummary(plan.allocations, fee)}`;
       hint.className = "custom-pay-hint ok";
     }
 
@@ -4604,9 +5000,10 @@
       if (state.user && state.adminName) getBucket(state.user.uid, state.adminName);
 
       for (const apt of state.apartments) {
-        for (const entry of Object.values(apt.payments || {})) {
-          if (entry && entry.paid === true) {
-            getBucket(entry.adminUid, entry.adminName).collected += safePositiveNumber(entry.amount, fee);
+        for (const rawEntry of Object.values(apt.payments || {})) {
+          const info = getMonthPaymentInfo(rawEntry, fee);
+          for (const e of info.entries) {
+            getBucket(e.adminUid, e.adminName).collected += e.amount;
           }
         }
       }
@@ -4746,10 +5143,14 @@
       for (let i = 1; i <= TOTAL_APARTMENTS; i++) {
         const apt = aptByNum.get(i) || { number: i, ownerName: `ساكن شقة ${i}`, payments: {} };
         const stats = getApartmentYearStats(apt);
-        if (stats.paidMonthsCount === 12) {
+        if (stats.fullMonthsCount === 12) {
           lines.push(`✅ *شقة ${i}* (${apt.ownerName}): 12/12 شهر (${formatMoney(stats.paidAmountYear)} ج.م) — مكتمل`);
-        } else if (stats.paidMonthsCount > 0) {
-          lines.push(`✅ *شقة ${i}* (${apt.ownerName}): ${stats.paidMonthsCount}/12 شهر (${formatMoney(stats.paidAmountYear)} ج.م)`);
+        } else if (stats.fullMonthsCount > 0 && stats.partialMonthsCount > 0) {
+          lines.push(`✅ *شقة ${i}* (${apt.ownerName}): ${stats.fullMonthsCount}/12 شهر + جزئي (${formatMoney(stats.paidAmountYear)} ج.م — متبقي ${formatMoney(stats.remainingAmount)} ج.م)`);
+        } else if (stats.fullMonthsCount > 0) {
+          lines.push(`✅ *شقة ${i}* (${apt.ownerName}): ${stats.fullMonthsCount}/12 شهر (${formatMoney(stats.paidAmountYear)} ج.م)`);
+        } else if (stats.partialMonthsCount > 0) {
+          lines.push(`🟡 *شقة ${i}* (${apt.ownerName}): دفع جزئي (${formatMoney(stats.paidAmountYear)} ج.م — متبقي ${formatMoney(stats.remainingAmount)} ج.م)`);
         } else {
           lines.push(`⏳ *شقة ${i}* (${apt.ownerName}): 0/12 شهر (لم يسدد بعد)`);
         }
@@ -4844,7 +5245,7 @@
       }
     }
 
-    function validateBackupApartments(rawApartments) {
+    function validateBackupApartments(rawApartments, fee = DEFAULT_MONTHLY_FEE) {
       if (!Array.isArray(rawApartments) || rawApartments.length === 0) {
         return { ok: false, error: "الملف لا يحتوي على بيانات الشقق" };
       }
@@ -4866,17 +5267,52 @@
         const cleanPayments = {};
 
         for (const [mKey, pVal] of Object.entries(rawPayments)) {
-          if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mKey) || !pVal || typeof pVal !== "object" || pVal.paid !== true) {
-            continue;
+          if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mKey) || !pVal || typeof pVal !== "object") continue;
+
+          const cleanEntries = [];
+          if (Array.isArray(pVal.entries) && pVal.entries.length > 0) {
+            for (const e of pVal.entries) {
+              if (!e || typeof e !== "object") continue;
+              const eAmt = safePositiveNumber(e.amount, 0);
+              if (eAmt <= 0) continue;
+              const eTs = e.paidAt ? deserializeFirestoreValue(e.paidAt) : null;
+              cleanEntries.push({
+                amount: roundMoney(eAmt),
+                method: ALLOWED_METHODS.has(e.method) ? e.method : "cash",
+                adminName: String(e.adminName || "أدمن").slice(0, 80),
+                adminUid: String(e.adminUid || ""),
+                paidAt: normalizeEntryTimestampForArray(eTs)
+              });
+            }
           }
-          cleanPayments[mKey] = {
-            paid: true,
-            amount: safePositiveNumber(pVal.amount, DEFAULT_MONTHLY_FEE),
-            method: ALLOWED_METHODS.has(pVal.method) ? pVal.method : "cash",
-            adminName: String(pVal.adminName || "أدمن").slice(0, 80),
-            adminUid: String(pVal.adminUid || ""),
-            paidAt: pVal.paidAt ? deserializeFirestoreValue(pVal.paidAt) : serverTimestamp()
-          };
+
+          if (cleanEntries.length > 0) {
+            const totalAmt = roundMoney(cleanEntries.reduce((s, e) => s + e.amount, 0));
+            const last = cleanEntries[cleanEntries.length - 1];
+            cleanPayments[mKey] = {
+              paid: totalAmt >= fee,
+              amount: totalAmt,
+              method: last.method,
+              adminName: last.adminName,
+              adminUid: last.adminUid,
+              paidAt: pVal.paidAt ? deserializeFirestoreValue(pVal.paidAt) : serverTimestamp(),
+              entries: cleanEntries
+            };
+          } else {
+            // Backward-compatible legacy flat backup format (full or partial)
+            const legacyAmt = pVal.paid === true
+              ? safePositiveNumber(pVal.amount, fee)
+              : safePositiveNumber(pVal.amount, 0);
+            if (legacyAmt <= 0) continue;
+            cleanPayments[mKey] = {
+              paid: legacyAmt >= fee,
+              amount: roundMoney(legacyAmt),
+              method: ALLOWED_METHODS.has(pVal.method) ? pVal.method : "cash",
+              adminName: String(pVal.adminName || "أدمن").slice(0, 80),
+              adminUid: String(pVal.adminUid || ""),
+              paidAt: pVal.paidAt ? deserializeFirestoreValue(pVal.paidAt) : serverTimestamp()
+            };
+          }
         }
 
         cleanApartments.push({
@@ -4966,7 +5402,8 @@
         return { ok: false, error: "تنسيق الملف غير صالح" };
       }
 
-      const aptsRes = validateBackupApartments(raw.apartments);
+      const cleanSettings = validateBackupSettings(raw.settings);
+      const aptsRes = validateBackupApartments(raw.apartments, cleanSettings.monthlyFee);
       if (!aptsRes.ok) return aptsRes;
 
       const expRes = validateBackupExpenses(raw.expenses);
@@ -4982,7 +5419,7 @@
           apartments: aptsRes.items,
           expenses: expRes.items,
           logs: logsRes.items,
-          settings: validateBackupSettings(raw.settings)
+          settings: cleanSettings
         }
       };
     }
@@ -5204,7 +5641,7 @@
       };
     }
 
-    function styleApartmentMatrixRow(row, stats, payments, yearMonths, stylers) {
+    function styleApartmentMatrixRow(row, stats, monthInfos, stylers) {
       row.height = 24;
       row.eachCell((cell, colNum) => {
         cell.border = stylers.thinBorder;
@@ -5224,14 +5661,17 @@
           cell.numFmt = "#,##0";
           if (stats.remainingAmount > 0) cell.font = { name: stylers.fontName, size: 10.5, color: { argb: "FF64748B" } };
         } else if (colNum >= 7) {
-          const isPaid = Boolean(payments[yearMonths[colNum - 7].key]?.paid === true);
-          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: isPaid ? "FFD1FAE5" : "FFF8FAFC" } };
+          const info = monthInfos[colNum - 7];
+          const fillArgb = info.isFull ? "FFD1FAE5" : info.isPartial ? "FFFEF3C7" : "FFF8FAFC";
+          const txtArgb = info.isFull ? "FF065F46" : info.isPartial ? "FF92400E" : "FF94A3B8";
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: fillArgb } };
           cell.font = {
             name: stylers.fontName,
-            size: 10,
-            bold: isPaid,
-            color: { argb: isPaid ? "FF065F46" : "FF94A3B8" }
+            size: info.isPartial ? 9.5 : 10,
+            bold: info.isFull || info.isPartial,
+            color: { argb: txtArgb }
           };
+          if (info.isPartial) cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
         }
       });
     }
@@ -5241,7 +5681,7 @@
         views: [{ rightToLeft: true, state: "frozen", ySplit: 3 }]
       });
       const headers = [
-        "رقم الشقة", "اسم الساكن", "الشهور المدفوعة", "الشهور المتبقية",
+        "رقم الشقة", "اسم الساكن", "الشهور المكتملة", "الشهور غير المكتملة",
         "إجمالي المدفوع (ج.م)", "المتبقي (ج.م)",
         ...ctx.yearMonths.map((m) => m.label)
       ];
@@ -5254,8 +5694,8 @@
       );
       stylers.styleHeaderRow(ws.addRow(headers), headers.length);
       ws.columns = [
-        { width: 12 }, { width: 24 }, { width: 15 }, { width: 15 }, { width: 19 }, { width: 16 },
-        ...ctx.yearMonths.map(() => ({ width: 17 }))
+        { width: 12 }, { width: 24 }, { width: 16 }, { width: 17 }, { width: 19 }, { width: 16 },
+        ...ctx.yearMonths.map(() => ({ width: 20 }))
       ];
 
       let totalPaidMonthsYear = 0;
@@ -5269,24 +5709,27 @@
         const stats = getApartmentYearStats(apt);
         const payments = apt.payments || {};
 
-        totalPaidMonthsYear += stats.paidMonthsCount;
+        totalPaidMonthsYear += stats.fullMonthsCount;
         totalRemainingMonthsYear += stats.remainingMonths;
         totalCollectedYear += stats.paidAmountYear;
         totalRemainingYear += stats.remainingAmount;
 
-        const monthValues = ctx.yearMonths.map((m, idx) => {
-          const entry = payments[m.key];
-          if (!entry || entry.paid !== true) return "—";
-          const amt = safePositiveNumber(entry.amount, ctx.fee);
-          monthColSums[idx] += amt;
-          return `${formatMoney(amt)} - ${METHOD_SHORT_LABELS[entry.method] || "مدفوع"}`;
+        const monthInfos = ctx.yearMonths.map((m) => getMonthPaymentInfo(payments[m.key], ctx.fee));
+        const monthValues = monthInfos.map((info, idx) => {
+          if (info.paidAmount <= 0) return "—";
+          monthColSums[idx] += info.paidAmount;
+          const mLabel = info.methodsCount > 1 ? "متعدد" : (METHOD_SHORT_LABELS[info.method] || "مدفوع");
+          if (info.isPartial) {
+            return `جزئي: ${formatMoney(info.paidAmount)}/${formatMoney(ctx.fee)} - ${mLabel}`;
+          }
+          return `${formatMoney(info.paidAmount)} - ${mLabel}`;
         });
 
         const row = ws.addRow([
-          i, apt.ownerName, stats.paidMonthsCount, stats.remainingMonths,
+          i, apt.ownerName, stats.fullMonthsCount, stats.remainingMonths,
           stats.paidAmountYear, stats.remainingAmount, ...monthValues
         ]);
-        styleApartmentMatrixRow(row, stats, payments, ctx.yearMonths, stylers);
+        styleApartmentMatrixRow(row, stats, monthInfos, stylers);
       }
 
       const totalRow = ws.addRow([
@@ -5307,20 +5750,25 @@
       for (let i = 1; i <= TOTAL_APARTMENTS; i++) {
         const apt = ctx.aptByNum.get(i);
         if (!apt) continue;
-        for (const [mKey, entry] of Object.entries(apt.payments || {})) {
-          if (!entry || entry.paid !== true) continue;
-          const paidAtMs = getTimestampMillis(entry.paidAt);
-          rows.push({
-            aptNumber: i,
-            ownerName: apt.ownerName,
-            monthKey: mKey,
-            monthLabel: formatMonthKeyAr(mKey),
-            amount: safePositiveNumber(entry.amount, ctx.fee),
-            methodLabel: METHOD_LABELS[entry.method] || "غير محدد",
-            adminName: resolveAdminName(entry.adminUid, entry.adminName),
-            paidAtMs,
-            paidAtText: paidAtMs ? formatDateTimeAr(new Date(paidAtMs)) : "غير مسجل"
-          });
+        for (const [mKey, rawEntry] of Object.entries(apt.payments || {})) {
+          const info = getMonthPaymentInfo(rawEntry, ctx.fee);
+          if (info.paidAmount <= 0) continue;
+
+          // Each split/partial payment entry gets its own accurate row in the ledger
+          for (const e of info.entries) {
+            const paidAtMs = getTimestampMillis(e.paidAt || info.paidAt);
+            rows.push({
+              aptNumber: i,
+              ownerName: apt.ownerName,
+              monthKey: mKey,
+              monthLabel: info.isPartial ? `${formatMonthKeyAr(mKey)} (جزئي)` : formatMonthKeyAr(mKey),
+              amount: e.amount,
+              methodLabel: METHOD_LABELS[e.method] || "غير محدد",
+              adminName: resolveAdminName(e.adminUid, e.adminName),
+              paidAtMs,
+              paidAtText: paidAtMs ? formatDateTimeAr(new Date(paidAtMs)) : "غير مسجل"
+            });
+          }
         }
       }
 
@@ -5577,6 +6025,47 @@
       el("modal-expense").classList.add("hidden");
     }
 
+    function openPartialMonthModal(aptNumber, monthObj, info) {
+      const fee = getMonthlyFee();
+      state.activePartialMonth = { aptNumber, monthObj, info };
+      state.isPartialBusy = false;
+
+      el("partial-modal-title").textContent = `دفع جزئي — ${monthObj.label}`;
+      el("partial-modal-desc").textContent =
+        `شقة ${aptNumber}: مدفوع ${formatMoney(info.paidAmount)} من ${formatMoney(fee)} ج.م • متبقي ${formatMoney(info.remaining)} ج.م لاستكمال الشهر.`;
+
+      el("partial-entries-list").innerHTML = info.entries
+        .map((e) => {
+          const methodLabel = METHOD_LABELS[e.method] || "غير محدد";
+          const adminName = resolveAdminName(e.adminUid, e.adminName);
+          return `
+            <div class="partial-entry-row">
+              <span>${escapeHtml(methodLabel)} • ${escapeHtml(adminName)}</span>
+              <span class="text-emerald"><span class="num">${formatMoney(e.amount)}</span> ج.م</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      const completeBtn = el("partial-complete-btn");
+      const cancelPayBtn = el("partial-cancel-pay-btn");
+      completeBtn.disabled = false;
+      cancelPayBtn.disabled = false;
+      el("partial-dismiss-btn").disabled = false;
+      el("partial-close-btn").disabled = false;
+      completeBtn.textContent = `استكمال المتبقي (${formatMoney(info.remaining)} ج.م)`;
+      cancelPayBtn.textContent = `إلغاء الدفع الجزئي (${formatMoney(info.paidAmount)} ج.م)`;
+
+      el("modal-partial-month").classList.remove("hidden");
+    }
+
+    function closePartialMonthModal(force = false) {
+      if (state.isPartialBusy && !force) return;
+      el("modal-partial-month").classList.add("hidden");
+      state.activePartialMonth = null;
+      state.isPartialBusy = false;
+    }
+
     function switchTab(tabName) {
       state.activeTab = tabName;
       ["apartments", "expenses", "logs", "settings"].forEach((t) => {
@@ -5680,6 +6169,7 @@
       window.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
         if (!el("modal-confirm").classList.contains("hidden")) closeConfirmModal();
+        else if (!el("modal-partial-month").classList.contains("hidden")) closePartialMonthModal();
         else if (!el("modal-expense").classList.contains("hidden")) closeExpenseModal();
       });
     }
@@ -5773,19 +6263,22 @@
         const monthObj = getYearMonths(getStartYear()).find((m) => m.key === tile.dataset.monthKey);
         if (!apt || !monthObj) return;
 
-        const existing = apt.payments?.[monthObj.key];
-        if (existing && existing.paid === true) {
-          const methodLabel = METHOD_LABELS[existing.method] || "";
-          const recordedBy = resolveAdminName(existing.adminUid, existing.adminName);
+        const info = getMonthPaymentInfo(apt.payments?.[monthObj.key], getMonthlyFee());
+        if (info.isFull) {
+          const detailNote = info.entries.length > 1
+            ? `مدفوع على ${info.entries.length} دفعات بإجمالي ${formatMoney(info.paidAmount)} ج.م`
+            : `مسجل بـ ${METHOD_LABELS[info.method] || ""} بواسطة ${resolveAdminName(info.adminUid, info.adminName)}`;
           openConfirmModal({
             title: "إلغاء دفع الشهر",
-            message: `هل تريد إلغاء دفع شهر ${monthObj.label} لشقة ${apt.number}؟ (مسجل بـ ${methodLabel} بواسطة ${recordedBy})`,
+            message: `هل تريد إلغاء دفع شهر ${monthObj.label} لشقة ${apt.number}؟ (${detailNote})`,
             confirmLabel: "إلغاء الدفع",
             danger: true,
-            onConfirm: () => unmarkMonthPaid(apt.number, monthObj, existing)
+            onConfirm: () => unmarkMonthPaid(apt.number, monthObj, info)
           });
+        } else if (info.isPartial) {
+          openPartialMonthModal(apt.number, monthObj, info);
         } else {
-          markMonthsPaid(apt.number, [monthObj]);
+          paySpecificMonthRemaining(apt.number, monthObj);
         }
       });
     }
@@ -5888,6 +6381,42 @@
       });
     }
 
+    function bindPartialModalEvents() {
+      el("partial-close-btn").addEventListener("click", () => closePartialMonthModal());
+      el("partial-dismiss-btn").addEventListener("click", () => closePartialMonthModal());
+      el("modal-partial-month").addEventListener("click", (e) => {
+        if (e.target.id === "modal-partial-month") closePartialMonthModal();
+      });
+
+      el("partial-complete-btn").addEventListener("click", async () => {
+        if (state.isPartialBusy || !state.activePartialMonth) return;
+        const { aptNumber, monthObj } = state.activePartialMonth;
+        state.isPartialBusy = true;
+        el("partial-cancel-pay-btn").disabled = true;
+        el("partial-dismiss-btn").disabled = true;
+        el("partial-close-btn").disabled = true;
+        try {
+          await paySpecificMonthRemaining(aptNumber, monthObj, el("partial-complete-btn"));
+        } finally {
+          state.isPartialBusy = false;
+          closePartialMonthModal(true);
+        }
+      });
+
+      el("partial-cancel-pay-btn").addEventListener("click", () => {
+        if (state.isPartialBusy || !state.activePartialMonth) return;
+        const { aptNumber, monthObj, info } = state.activePartialMonth;
+        closePartialMonthModal(true);
+        openConfirmModal({
+          title: "إلغاء الدفع الجزئي",
+          message: `هل تريد إلغاء الدفع الجزئي لشهر ${monthObj.label} لشقة ${aptNumber} بقيمة ${formatMoney(info.paidAmount)} ج.م؟ سيتم خصمه من إجمالي التحصيل.`,
+          confirmLabel: "إلغاء الدفع",
+          danger: true,
+          onConfirm: () => unmarkMonthPaid(aptNumber, monthObj, info)
+        });
+      });
+    }
+
     function bindEvents() {
       bindThemeEvents();
       bindNetworkAndHistoryEvents();
@@ -5897,6 +6426,7 @@
       bindExpensesEvents();
       bindSettingsEvents();
       bindConfirmModalEvents();
+      bindPartialModalEvents();
     }
 
     // =========================================================================
