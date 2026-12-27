@@ -1,0 +1,4254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="عمارة 452" />
+    <meta name="theme-color" content="#0F766E" />
+    <title>عمارة 452</title>
+
+    <!-- Crisp Inline SVG App Icon (Emerald & White Building Emblem with 452) -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F766E'/%3E%3Cstop offset='100%25' stop-color='%23115E59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M52 104V46a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v58'/%3E%3Cpath d='M38 104h104'/%3E%3C/g%3E%3Cg fill='%23CCFBF1'%3E%3Crect x='66' y='52' width='12' height='12' rx='2'/%3E%3Crect x='84' y='52' width='12' height='12' rx='2'/%3E%3Crect x='102' y='52' width='12' height='12' rx='2'/%3E%3Crect x='66' y='72' width='12' height='12' rx='2'/%3E%3Crect x='84' y='72' width='12' height='12' rx='2'/%3E%3Crect x='102' y='72' width='12' height='12' rx='2'/%3E%3C/g%3E%3Ctext x='90' y='148' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='40' fill='%23FFFFFF' letter-spacing='2'%3E452%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F766E'/%3E%3Cstop offset='100%25' stop-color='%23115E59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M52 104V46a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v58'/%3E%3Cpath d='M38 104h104'/%3E%3C/g%3E%3Cg fill='%23CCFBF1'%3E%3Crect x='66' y='52' width='12' height='12' rx='2'/%3E%3Crect x='84' y='52' width='12' height='12' rx='2'/%3E%3Crect x='102' y='52' width='12' height='12' rx='2'/%3E%3Crect x='66' y='72' width='12' height='12' rx='2'/%3E%3Crect x='84' y='72' width='12' height='12' rx='2'/%3E%3Crect x='102' y='72' width='12' height='12' rx='2'/%3E%3C/g%3E%3Ctext x='90' y='148' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='40' fill='%23FFFFFF' letter-spacing='2'%3E452%3C/text%3E%3C/svg%3E" />
+
+    <!-- Google Font: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #0F766E;
+            --primary-dark: #115E59;
+            --primary-deeper: #134E4A;
+            --mint-bg: #F0FDFA;
+            --mint-border: #99F6E4;
+            --amber: #D97706;
+            --amber-bg: #FFFBEB;
+            --amber-border: #FDE68A;
+            --rose: #DC2626;
+            --rose-bg: #FEF2F2;
+            --rose-border: #FECACA;
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --border: #E2E8F0;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+            --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.14);
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --nav-height: 68px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(12px, 1vw, 16px);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Strict iOS Anti-Zoom Fix */
+        input,
+        select,
+        textarea {
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16px !important;
+            color: var(--text-primary);
+        }
+
+        button {
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+            touch-action: manipulation;
+        }
+
+        button:disabled {
+            opacity: 0.52;
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .num {
+            font-variant-numeric: tabular-nums;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* === SETUP BANNER === */
+        .setup-banner {
+            width: calc(100% - 32px);
+            max-width: 460px;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            color: #92400E;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            margin: calc(var(--safe-top) + 12px) auto 0;
+            font-size: 13.5px;
+            line-height: 1.65;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .setup-banner strong {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14.5px;
+            color: #78350F;
+            margin-bottom: 4px;
+        }
+
+        .setup-banner code {
+            background: rgba(217, 119, 6, 0.14);
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12.5px;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* === LOGIN SCREEN === */
+        .auth-screen {
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: calc(var(--safe-top) + 20px) 18px calc(var(--safe-bottom) + 24px);
+            background: radial-gradient(circle at top center, rgba(15, 118, 110, 0.11), transparent 55%), var(--bg);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px 22px 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .auth-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .brand-emblem {
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(15, 118, 110, 0.28);
+            margin-bottom: 14px;
+        }
+
+        .auth-brand h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+
+        .auth-brand p {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .field-input,
+        .field-select {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: #FFFFFF;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .field-input:focus,
+        .field-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+
+        .field-input.ltr-input {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .field-input.has-toggle {
+            padding-left: 50px;
+        }
+
+        .field-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 12px center;
+            padding-left: 38px;
+        }
+
+        .eye-toggle {
+            position: absolute;
+            left: 4px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            border-radius: 8px;
+        }
+
+        .eye-toggle:active {
+            background: var(--bg);
+        }
+
+        .auth-error {
+            background: var(--rose-bg);
+            border: 1px solid var(--rose-border);
+            color: var(--rose);
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            min-width: 44px;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 700;
+            transition: transform 0.12s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #0D6E66, #0F524E);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-mint {
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+            border: 1.5px solid var(--mint-border);
+        }
+
+        .btn-danger {
+            background: var(--rose);
+            color: #FFFFFF;
+        }
+
+        .btn-danger-soft {
+            background: var(--rose-bg);
+            color: var(--rose);
+            border: 1px solid var(--rose-border);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-sm {
+            min-height: 44px;
+            padding: 8px 12px;
+            font-size: 13.5px;
+        }
+
+        /* === APP SHELL === */
+        .app-shell {
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 18px);
+        }
+
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: calc(var(--safe-top) + 10px) 16px 10px;
+        }
+
+        .app-header-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-title-group h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        .header-title-group span {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .connection-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+            border: 1px solid var(--mint-border);
+            white-space: nowrap;
+        }
+
+        .connection-badge.syncing {
+            background: var(--amber-bg);
+            color: var(--amber);
+            border-color: var(--amber-border);
+        }
+
+        .connection-badge.offline {
+            background: var(--rose-bg);
+            color: var(--rose);
+            border-color: var(--rose-border);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10B981;
+            flex-shrink: 0;
+            animation: pulseDot 2s infinite;
+        }
+
+        .connection-badge.syncing .status-dot {
+            background: var(--amber);
+        }
+
+        .connection-badge.offline .status-dot {
+            background: var(--rose);
+            animation: none;
+        }
+
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.45;
+                transform: scale(0.85);
+            }
+        }
+
+        .app-main {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 14px 14px 24px;
+            flex: 1;
+        }
+
+        /* === HERO BALANCE CARD === */
+        .hero-card {
+            background: linear-gradient(145deg, #0F766E 0%, #115E59 58%, #0D4A45 100%);
+            color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px 16px;
+            box-shadow: 0 12px 28px rgba(15, 118, 110, 0.28);
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            top: -40px;
+            left: -40px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            pointer-events: none;
+        }
+
+        .hero-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .hero-label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #CCFBF1;
+        }
+
+        .year-pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .hero-balance {
+            font-size: clamp(30px, 7.5vw, 40px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin: 4px 0 14px;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .hero-balance .currency {
+            font-size: 16px;
+            font-weight: 700;
+            color: #CCFBF1;
+        }
+
+        .hero-substats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .substat-box {
+            background: rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .substat-title {
+            font-size: 12px;
+            color: #CCFBF1;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .substat-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+        .substat-value.income {
+            color: #A7F3D0;
+        }
+
+        .substat-value.expense {
+            color: #FECACA;
+        }
+
+        .substat-meta {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 1px;
+        }
+
+        .methods-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.18);
+            border-radius: 12px;
+            padding: 8px 6px;
+        }
+
+        .method-stat {
+            text-align: center;
+            padding: 2px 4px;
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .method-stat:last-child {
+            border-left: none;
+        }
+
+        .method-stat-label {
+            font-size: 11px;
+            color: #CCFBF1;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .method-stat-val {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-top: 1px;
+        }
+
+        /* === SEARCH & FILTERS === */
+        .search-filter-block {
+            margin-bottom: 14px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 42px 10px 42px;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            outline: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.11);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .search-clear {
+            position: absolute;
+            left: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+
+        .filter-pills::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-pill {
+            flex: 1;
+            min-height: 44px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+        }
+
+        /* === APARTMENTS GRID === */
+        .apartments-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (min-width: 600px) {
+            .apartments-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 12px;
+            }
+        }
+
+        .apt-card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 13px 12px;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.12s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+            min-height: 118px;
+            width: 100%;
+        }
+
+        .apt-card:active {
+            transform: scale(0.98);
+        }
+
+        .apt-card.has-paid {
+            border-color: var(--mint-border);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F7FEFC 100%);
+        }
+
+        .apt-card.full-paid {
+            border-color: var(--primary);
+            background: var(--mint-bg);
+        }
+
+        .apt-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .apt-num-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 10px;
+            border-radius: 9px;
+            font-size: 13.5px;
+            font-weight: 800;
+            background: var(--bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .apt-card.has-paid .apt-num-badge {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .apt-months-pill {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .apt-card.has-paid .apt-months-pill {
+            background: #CCFBF1;
+            color: var(--primary-dark);
+        }
+
+        .apt-card.full-paid .apt-months-pill {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .apt-owner {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .apt-card-bottom {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .apt-paid-amount {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--text-secondary);
+        }
+
+        .apt-card.has-paid .apt-paid-amount {
+            color: var(--primary);
+        }
+
+        .apt-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #CBD5E1;
+        }
+
+        .apt-card.has-paid .apt-status-dot {
+            background: #10B981;
+        }
+
+        /* === APARTMENT DETAIL VIEW === */
+        .detail-view {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: var(--bg);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: calc(var(--safe-bottom) + 28px);
+        }
+
+        .detail-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: calc(var(--safe-top) + 8px) 12px 8px;
+        }
+
+        .detail-topbar-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 6px 12px 6px 14px;
+            border-radius: 12px;
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+            border: 1px solid var(--mint-border);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .back-btn:active {
+            transform: scale(0.97);
+        }
+
+        .detail-title-wrap {
+            text-align: center;
+            flex: 1;
+        }
+
+        .detail-title-wrap h2 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .detail-title-wrap span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .detail-spacer {
+            width: 78px;
+            flex-shrink: 0;
+        }
+
+        .detail-body {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-title {
+            margin: 0 0 12px;
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* Owner Inline Edit */
+        .owner-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .owner-info-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .owner-info-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .owner-edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .owner-edit-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* 2027 Status Summary Row */
+        .summary-3col {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .stat-mini-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 11px 8px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-mini-card.emerald {
+            background: var(--mint-bg);
+            border-color: var(--mint-border);
+        }
+
+        .stat-mini-card.amber {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+        }
+
+        .stat-mini-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .stat-mini-main {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .stat-mini-card.emerald .stat-mini-main {
+            color: var(--primary-dark);
+        }
+
+        .stat-mini-card.amber .stat-mini-main {
+            color: #B45309;
+        }
+
+        .stat-mini-sub {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Payment Method Pills */
+        .method-pills {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .method-pill {
+            min-height: 44px;
+            padding: 8px 6px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .method-pill.active {
+            background: var(--mint-bg);
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+        }
+
+        .quick-pay-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .custom-pay-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .custom-pay-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .custom-pay-hint {
+            margin-top: 7px;
+            font-size: 12.5px;
+            font-weight: 700;
+            min-height: 18px;
+        }
+
+        .custom-pay-hint.ok {
+            color: var(--primary);
+        }
+
+        .custom-pay-hint.err {
+            color: var(--rose);
+        }
+
+        /* 12-Month Calendar Grid */
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .month-tile {
+            border-radius: 13px;
+            border: 1.5px solid var(--border);
+            background: #FFFFFF;
+            padding: 10px 6px;
+            min-height: 92px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 4px;
+            transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+            position: relative;
+        }
+
+        .month-tile:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .month-tile.paid {
+            background: var(--mint-bg);
+            border-color: var(--primary);
+        }
+
+        .month-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .month-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .month-tile.paid .month-name {
+            color: var(--primary-deeper);
+        }
+
+        .month-price {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .month-method-tag {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #CCFBF1;
+            color: var(--primary-dark);
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .month-admin-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* === EXPENSES TAB === */
+        .expense-summary-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #FEF2F2, #FFFFFF);
+            border: 1.5px solid var(--rose-border);
+            border-radius: var(--radius-md);
+            padding: 15px 16px;
+            margin-bottom: 12px;
+        }
+
+        .expense-summary-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .expense-summary-total {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--rose);
+            line-height: 1.2;
+        }
+
+        .expense-count-pill {
+            background: var(--rose-bg);
+            color: var(--rose);
+            border: 1px solid var(--rose-border);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .expense-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .expense-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 13px 14px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .expense-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .expense-top-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+
+        .category-badge {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: #334155;
+        }
+
+        .category-badge.cat-elevator {
+            background: #EEF2FF;
+            color: #3730A3;
+        }
+
+        .category-badge.cat-electric {
+            background: #FFFBEB;
+            color: #B45309;
+        }
+
+        .category-badge.cat-clean {
+            background: #F0FDFA;
+            color: #0F766E;
+        }
+
+        .category-badge.cat-plumb {
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .category-badge.cat-other {
+            background: #F1F5F9;
+            color: #475569;
+        }
+
+        .expense-date {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .expense-desc {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            word-break: break-word;
+        }
+
+        .expense-admin {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .expense-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .expense-amount {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--rose);
+            white-space: nowrap;
+        }
+
+        .icon-btn-delete {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rose);
+            background: var(--rose-bg);
+            border: 1px solid var(--rose-border);
+        }
+
+        /* === LOGS TAB === */
+        .section-heading {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 2px 2px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-strip {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 2px 2px 10px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+
+        .admin-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        .admin-summary-card {
+            min-width: 175px;
+            flex-shrink: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 13px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .admin-card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .admin-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .admin-card-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .admin-metric-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+        .text-emerald {
+            color: var(--primary);
+        }
+
+        .text-rose {
+            color: var(--rose);
+        }
+
+        .text-amber {
+            color: var(--amber);
+        }
+
+        .logs-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .log-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 13px;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .log-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .log-icon.payment {
+            background: var(--mint-bg);
+            color: var(--primary);
+            border: 1px solid var(--mint-border);
+        }
+
+        .log-icon.unmark {
+            background: var(--amber-bg);
+            color: var(--amber);
+            border: 1px solid var(--amber-border);
+        }
+
+        .log-icon.expense {
+            background: var(--rose-bg);
+            color: var(--rose);
+            border: 1px solid var(--rose-border);
+        }
+
+        .log-icon.delete_expense {
+            background: #FFF7ED;
+            color: #C2410C;
+            border: 1px solid #FED7AA;
+        }
+
+        .log-icon.owner_update {
+            background: #F1F5F9;
+            color: #475569;
+            border: 1px solid var(--border);
+        }
+
+        .log-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .log-message {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.45;
+            margin-bottom: 5px;
+            word-break: break-word;
+        }
+
+        .log-badges {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .pill-tag {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .pill-tag.green {
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+        }
+
+        .pill-tag.red {
+            background: var(--rose-bg);
+            color: var(--rose);
+        }
+
+        .pill-tag.amber {
+            background: var(--amber-bg);
+            color: #B45309;
+        }
+
+        .pill-tag.slate {
+            background: #F1F5F9;
+            color: #334155;
+        }
+
+        .log-meta {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* === SETTINGS TAB === */
+        .settings-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .profile-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #FFFFFF;
+            font-size: 21px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .copy-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .copy-input-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .btn-copy {
+            min-width: 72px;
+            min-height: 48px;
+            padding: 0 12px;
+            border-radius: var(--radius-sm);
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+            border: 1.5px solid var(--mint-border);
+            font-size: 13.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #16A34A, #15803D);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        }
+
+        /* === BOTTOM NAVIGATION === */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 45;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border);
+            padding-bottom: var(--safe-bottom);
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+        }
+
+        .bottom-nav-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            height: var(--nav-height);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            min-height: 44px;
+            min-width: 44px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 700;
+            position: relative;
+            transition: color 0.16s ease;
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+        }
+
+        .nav-btn.active::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 34px;
+            height: 3px;
+            border-radius: 0 0 4px 4px;
+            background: var(--primary);
+        }
+
+        .nav-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* === MODALS & BOTTOM SHEETS === */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        @media (min-width: 540px) {
+            .modal-backdrop {
+                align-items: center;
+            }
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 460px;
+            max-height: 88dvh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            background: var(--card);
+            border-radius: 22px;
+            padding: 20px 18px calc(18px + var(--safe-bottom));
+            box-shadow: var(--shadow-lg);
+            animation: sheetIn 0.2s ease-out;
+        }
+
+        @keyframes sheetIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            gap: 8px;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-desc {
+            margin: 0 0 18px;
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+        }
+
+        /* === TOASTS === */
+        .toast-container {
+            position: fixed;
+            top: calc(var(--safe-top) + 14px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 120;
+            width: calc(100% - 28px);
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 12px 15px;
+            border-radius: 13px;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            animation: toastIn 0.22s ease;
+        }
+
+        .toast.success {
+            background: #115E59;
+        }
+
+        .toast.error {
+            background: #B91C1C;
+        }
+
+        .toast.warning {
+            background: #B45309;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === SKELETON & EMPTY STATES === */
+        .skeleton {
+            background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite;
+            border-radius: 12px;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 36px 18px;
+            background: var(--card);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 14.5px;
+            font-weight: 600;
+        }
+
+        .empty-state svg {
+            margin-bottom: 8px;
+            opacity: 0.55;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #FFFFFF;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+
+        .spinner.dark {
+            border-color: rgba(15, 118, 110, 0.2);
+            border-top-color: var(--primary);
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .initial-loader {
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Firebase Config Setup Banner (shown only if firebaseConfig has placeholder values) -->
+    <div id="setup-banner" class="setup-banner hidden" role="alert">
+        <strong>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+            </svg>
+            مطلوب إعداد بيانات Firebase أولاً
+        </strong>
+        التطبيق جاهز للعمل، فقط افتح ملف <code>index.html</code> واستبدل القيم الافتراضية داخل
+        <code>firebaseConfig</code> ببيانات مشروعك على Firebase لتفعيل تسجيل الدخول والمزامنة الفورية.
+    </div>
+
+    <!-- Initial Auth Check Loader -->
+    <div id="initial-loader" class="initial-loader">
+        <div class="brand-emblem" style="margin-bottom: 4px;">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+                <path d="M12 36V12a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v24M7 36h34" stroke="#FFFFFF" stroke-width="3"
+                    stroke-linecap="round" />
+                <rect x="17" y="15" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                <rect x="26.5" y="15" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                <rect x="17" y="23" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                <rect x="26.5" y="23" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+            </svg>
+        </div>
+        <div class="spinner dark"></div>
+        <span>جاري التحميل...</span>
+    </div>
+
+    <!-- === LOGIN SCREEN === -->
+    <section id="auth-screen" class="auth-screen hidden">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="brand-emblem">
+                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                        <path d="M12 36V12a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v24M7 36h34" stroke="#FFFFFF" stroke-width="3"
+                            stroke-linecap="round" />
+                        <rect x="17" y="15" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                        <rect x="26.5" y="15" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                        <rect x="17" y="23" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                        <rect x="26.5" y="23" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                    </svg>
+                </div>
+                <h1>عمارة 452</h1>
+                <p>إدارة صندوق الصيانة الشهري</p>
+            </div>
+
+            <form id="login-form" novalidate>
+                <div id="login-error" class="auth-error hidden" role="alert"></div>
+
+                <div class="form-group">
+                    <label class="form-label" for="login-phone">رقم الموبايل</label>
+                    <input id="login-phone" class="field-input ltr-input" type="tel" inputmode="numeric" dir="ltr"
+                        autocomplete="tel" placeholder="01xxxxxxxxx" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="login-code">الرقم السري (6 أرقام)</label>
+                    <div class="input-wrap">
+                        <input id="login-code" class="field-input ltr-input has-toggle" type="password"
+                            inputmode="numeric" dir="ltr" autocomplete="current-password" placeholder="••••••"
+                            required />
+                        <button type="button" id="toggle-code-btn" class="eye-toggle"
+                            aria-label="إظهار أو إخفاء الرقم السري">
+                            <svg id="eye-open-icon" width="21" height="21" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg id="eye-closed-icon" class="hidden" width="21" height="21" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                                <path
+                                    d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                                <line x1="2" x2="22" y1="2" y2="22" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="login-submit-btn" class="btn btn-primary btn-full" style="margin-top: 8px;">
+                    تسجيل الدخول
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- === MAIN APP SHELL === -->
+    <div id="app-shell" class="app-shell hidden">
+        <!-- Sticky Header -->
+        <header class="app-header">
+            <div class="app-header-inner">
+                <div class="header-brand">
+                    <div class="header-logo">
+                        <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+                            <path d="M12 36V12a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v24M7 36h34" stroke="#FFFFFF"
+                                stroke-width="3.2" stroke-linecap="round" />
+                            <rect x="17" y="15" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                            <rect x="26.5" y="15" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                            <rect x="17" y="23" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                            <rect x="26.5" y="23" width="4.5" height="4.5" rx="1" fill="#CCFBF1" />
+                        </svg>
+                    </div>
+                    <div class="header-title-group">
+                        <h1>عمارة 452</h1>
+                        <span id="header-admin-greeting">صندوق الصيانة</span>
+                    </div>
+                </div>
+
+                <div id="connection-badge" class="connection-badge syncing">
+                    <span class="status-dot"></span>
+                    <span id="connection-text">جاري المزامنة</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Tab Views -->
+        <main class="app-main">
+
+            <!-- TAB 1: الشقق -->
+            <section id="tab-apartments">
+                <div id="hero-balance-container">
+                    <!-- Loading skeleton initially -->
+                    <div class="skeleton" style="height: 215px; margin-bottom: 14px; border-radius: 20px;"></div>
+                </div>
+
+                <!-- Persistent Search & Filter Bar -->
+                <div class="search-filter-block">
+                    <div class="search-box">
+                        <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                        <input id="apt-search-input" type="search" placeholder="ابحث برقم الشقة أو اسم الساكن..."
+                            autocomplete="off" />
+                        <button type="button" id="apt-search-clear" class="search-clear hidden" aria-label="مسح البحث">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 6 6 18" />
+                                <path d="m6 6 12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="filter-pills" id="apt-filter-pills">
+                        <button type="button" class="filter-pill active" data-filter="all">الكل (<span
+                                id="count-all">24</span>)</button>
+                        <button type="button" class="filter-pill" data-filter="paid">دفع (<span
+                                id="count-paid">0</span>)</button>
+                        <button type="button" class="filter-pill" data-filter="unpaid">لم يدفع (<span
+                                id="count-unpaid">24</span>)</button>
+                    </div>
+                </div>
+
+                <div id="apartments-grid" class="apartments-grid">
+                    <!-- Skeletons on first load -->
+                    <div class="skeleton" style="height: 118px;"></div>
+                    <div class="skeleton" style="height: 118px;"></div>
+                    <div class="skeleton" style="height: 118px;"></div>
+                    <div class="skeleton" style="height: 118px;"></div>
+                    <div class="skeleton" style="height: 118px;"></div>
+                    <div class="skeleton" style="height: 118px;"></div>
+                </div>
+            </section>
+
+            <!-- TAB 2: المصروفات -->
+            <section id="tab-expenses" class="hidden">
+                <div class="expense-summary-strip">
+                    <div>
+                        <div class="expense-summary-label">إجمالي المصروفات والصيانة</div>
+                        <div class="expense-summary-total"><span id="expenses-total-val" class="num">0</span> ج.م</div>
+                    </div>
+                    <div class="expense-count-pill" id="expenses-count-pill">0 مصروف</div>
+                </div>
+
+                <button type="button" id="open-expense-modal-btn" class="btn btn-primary btn-full">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="M12 5v14" />
+                    </svg>
+                    إضافة مصروف صيانة
+                </button>
+
+                <div id="expenses-list" class="expense-list"></div>
+            </section>
+
+            <!-- TAB 3: السجل -->
+            <section id="tab-logs" class="hidden">
+                <div class="section-heading">
+                    <span>ملخص نشاط الأدمنز</span>
+                </div>
+                <div id="admin-summary-strip" class="admin-strip"></div>
+
+                <div class="section-heading" style="margin-top: 6px;">
+                    <span>آخر العمليات</span>
+                    <span id="logs-count-label"
+                        style="font-size: 12px; color: var(--text-secondary); font-weight: 600;"></span>
+                </div>
+                <div id="logs-feed" class="logs-feed"></div>
+            </section>
+
+            <!-- TAB 4: الإعدادات -->
+            <section id="tab-settings" class="hidden">
+                <div class="settings-stack">
+                    <!-- Current Admin Profile Card -->
+                    <div class="card">
+                        <h3 class="card-title">حساب الأدمن</h3>
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="settings-avatar">أ</div>
+                            <div>
+                                <div style="font-size: 16.5px; font-weight: 800;" id="settings-admin-name-display">—
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;"
+                                    id="settings-admin-phone-display" dir="ltr"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="settings-display-name">الاسم الظاهر للأدمنز</label>
+                            <div class="copy-input-row">
+                                <input id="settings-display-name" class="field-input" type="text"
+                                    placeholder="اكتب اسمك" />
+                                <button type="button" id="save-admin-name-btn" class="btn btn-primary"
+                                    style="flex-shrink: 0;">حفظ</button>
+                            </div>
+                        </div>
+
+                        <button type="button" id="signout-btn" class="btn btn-danger-soft btn-full"
+                            style="margin-top: 6px;">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" x2="9" y1="12" y2="12" />
+                            </svg>
+                            تسجيل الخروج
+                        </button>
+                    </div>
+
+                    <!-- Shared Transfer Accounts -->
+                    <div class="card">
+                        <h3 class="card-title">حسابات التحويل</h3>
+
+                        <div class="form-group">
+                            <label class="form-label" for="settings-wallet-input">رقم المحفظة الإلكترونية</label>
+                            <div class="copy-input-row">
+                                <input id="settings-wallet-input" class="field-input ltr-input" type="tel"
+                                    inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx" />
+                                <button type="button" id="copy-wallet-btn" class="btn-copy">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                                    </svg>
+                                    نسخ
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="settings-instapay-input">حساب / رقم إنستا باي</label>
+                            <div class="copy-input-row">
+                                <input id="settings-instapay-input" class="field-input ltr-input" type="text" dir="ltr"
+                                    placeholder="username@instapay أو رقم الموبايل" />
+                                <button type="button" id="copy-instapay-btn" class="btn-copy">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                                    </svg>
+                                    نسخ
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" id="save-transfer-btn" class="btn btn-primary btn-full">
+                            حفظ حسابات التحويل
+                        </button>
+                    </div>
+
+                    <!-- WhatsApp Ready Report -->
+                    <div class="card">
+                        <h3 class="card-title">تقرير واتساب جاهز</h3>
+                        <p style="margin: 0 0 12px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
+                            ينسخ ملخصاً منسقاً لصندوق عمارة 452 شاملاً الرصيد الحالي، إجمالي التحصيل والمصروفات، وتفصيل
+                            طرق الدفع وعدد الشقق المشاركة لمشاركته على جروب العمارة.
+                        </p>
+                        <button type="button" id="copy-whatsapp-btn" class="btn whatsapp-btn btn-full">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                            </svg>
+                            نسخ ملخص الصندوق لواتساب
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Fixed Bottom Navigation Bar -->
+        <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+            <div class="bottom-nav-inner">
+                <button type="button" class="nav-btn active" data-tab="apartments">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                        <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                        <path d="M10 6h4" />
+                        <path d="M10 10h4" />
+                        <path d="M10 14h4" />
+                        <path d="M10 18h4" />
+                    </svg>
+                    <span>الشقق</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-tab="expenses">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                        <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+                        <path d="M12 17.5v-11" />
+                    </svg>
+                    <span>المصروفات</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-tab="logs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                        <path d="M12 7v5l4 2" />
+                    </svg>
+                    <span>السجل</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-tab="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span>الإعدادات</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- === APARTMENT DETAIL VIEW (DEDICATED FULL-SCREEN) === -->
+    <section id="apt-detail-view" class="detail-view hidden" aria-label="موقف الشقة">
+        <div class="detail-topbar">
+            <div class="detail-topbar-inner">
+                <button type="button" id="detail-back-btn" class="back-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m9 18 6-6-6-6" />
+                    </svg>
+                    <span>رجوع</span>
+                </button>
+                <div class="detail-title-wrap">
+                    <h2 id="detail-apt-title">شقة 1</h2>
+                    <span id="detail-year-subtitle">موقف الصيانة لعام 2027</span>
+                </div>
+                <div class="detail-spacer"></div>
+            </div>
+        </div>
+
+        <div class="detail-body">
+            <!-- Owner Name Card -->
+            <div class="card">
+                <div id="owner-display-mode" class="owner-row">
+                    <div style="min-width: 0;">
+                        <div class="owner-info-label">اسم الساكن / المالك</div>
+                        <div class="owner-info-name" id="detail-owner-name">ساكن شقة 1</div>
+                    </div>
+                    <button type="button" id="edit-owner-btn" class="btn btn-secondary btn-sm">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                        </svg>
+                        تعديل الاسم
+                    </button>
+                </div>
+
+                <form id="owner-edit-form" class="owner-edit-form hidden">
+                    <label class="form-label" for="owner-edit-input" style="margin-bottom: 0;">تعديل اسم الساكن</label>
+                    <input id="owner-edit-input" class="field-input" type="text" placeholder="اكتب اسم الساكن"
+                        required />
+                    <div class="owner-edit-actions">
+                        <button type="submit" id="save-owner-btn" class="btn btn-primary" style="flex: 1;">حفظ
+                            الاسم</button>
+                        <button type="button" id="cancel-owner-btn" class="btn btn-secondary">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 2027 Status Summary Row -->
+            <div id="detail-summary-row" class="summary-3col"></div>
+
+            <!-- Quick Payment Recorder Card -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span>تسجيل دفعة سريعة</span>
+                    <span style="font-size: 12px; font-weight: 700; color: var(--text-secondary);">الاشتراك <span
+                            id="detail-fee-label" class="num">200</span> ج.م/شهر</span>
+                </h3>
+
+                <div class="method-pills" id="pay-method-pills">
+                    <button type="button" class="method-pill active" data-method="instapay">إنستا باي</button>
+                    <button type="button" class="method-pill" data-method="wallet">محفظة إلكترونية</button>
+                    <button type="button" class="method-pill" data-method="cash">كاش</button>
+                </div>
+
+                <div class="quick-pay-btns">
+                    <button type="button" id="quick-pay-1" class="btn btn-mint">+ شهر (200 ج.م)</button>
+                    <button type="button" id="quick-pay-2" class="btn btn-mint">+ شهرين (400 ج.م)</button>
+                </div>
+
+                <form id="custom-pay-form" novalidate>
+                    <div class="custom-pay-row">
+                        <input id="custom-pay-input" class="field-input ltr-input" type="tel" inputmode="numeric"
+                            dir="ltr" placeholder="مبلغ آخر (مضاعفات 200)" />
+                        <button type="submit" id="custom-pay-btn" class="btn btn-primary"
+                            style="flex-shrink: 0; padding: 0 20px;">
+                            تسجيل
+                        </button>
+                    </div>
+                    <div id="custom-pay-hint" class="custom-pay-hint"></div>
+                </form>
+            </div>
+
+            <!-- Interactive 2027 Calendar Grid -->
+            <div class="card">
+                <h3 class="card-title">
+                    <span id="detail-calendar-title">جدول شهور 2027</span>
+                    <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">اضغط على الشهر
+                        للتسجيل أو الإلغاء</span>
+                </h3>
+                <div id="detail-months-grid" class="months-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === MODAL: FIRST-TIME DISPLAY NAME (NON-DISMISSIBLE) === -->
+    <div id="modal-display-name" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+        aria-labelledby="dn-modal-title">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 id="dn-modal-title" class="modal-title">أهلاً بك في عمارة 452</h3>
+            </div>
+            <p class="modal-desc">
+                اكتب اسمك اللي هيظهر لباقي الأدمنز عند تسجيل أي تحصيل أو مصروف.
+            </p>
+            <form id="display-name-form">
+                <div class="form-group">
+                    <label class="form-label" for="first-display-name-input">اسمك</label>
+                    <input id="first-display-name-input" class="field-input" type="text"
+                        placeholder="مثال: محمد أو أشرف" required />
+                </div>
+                <button type="submit" id="save-first-name-btn" class="btn btn-primary btn-full">
+                    حفظ والمتابعة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- === MODAL: ADD EXPENSE === -->
+    <div id="modal-expense" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+        aria-labelledby="exp-modal-title">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 id="exp-modal-title" class="modal-title">إضافة مصروف صيانة</h3>
+                <button type="button" id="close-expense-modal-btn" class="modal-close" aria-label="إغلاق">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="expense-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="exp-category">التصنيف</label>
+                    <select id="exp-category" class="field-select" required>
+                        <option value="أسانسير">أسانسير</option>
+                        <option value="كهرباء السلم">كهرباء السلم</option>
+                        <option value="نظافة وحارس">نظافة وحارس</option>
+                        <option value="سباكة وموتور">سباكة وموتور</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="exp-description">الوصف</label>
+                    <input id="exp-description" class="field-input" type="text"
+                        placeholder="مثال: صيانة الأسانسير الشهرية" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="exp-amount">المبلغ (ج.م)</label>
+                    <input id="exp-amount" class="field-input ltr-input" type="tel" inputmode="numeric" dir="ltr"
+                        placeholder="0" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="exp-date">التاريخ</label>
+                    <input id="exp-date" class="field-input ltr-input" type="date" dir="ltr" required />
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" id="save-expense-btn" class="btn btn-primary">حفظ المصروف</button>
+                    <button type="button" id="cancel-expense-btn" class="btn btn-secondary">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- === MODAL: CONFIRMATION DIALOG === -->
+    <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+        aria-labelledby="confirm-title">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 id="confirm-title" class="modal-title">تأكيد العملية</h3>
+                <button type="button" id="confirm-close-btn" class="modal-close" aria-label="إغلاق">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+            </div>
+            <p id="confirm-message" class="modal-desc"></p>
+            <div class="modal-actions">
+                <button type="button" id="confirm-ok-btn" class="btn btn-danger">تأكيد</button>
+                <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">تراجع</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // =========================================================================
+        // === FIREBASE CONFIG ===
+        // استبدل القيم التالية ببيانات مشروعك من Firebase Console -> Project Settings
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyDsdgm_CjXsBBorfxZ3G1soGMucklb2Ryc",
+            authDomain: "omara-452.firebaseapp.com",
+            projectId: "omara-452",
+            storageBucket: "omara-452.firebasestorage.app",
+            messagingSenderId: "511439712819",
+            appId: "1:511439712819:web:968105187552b177236946"
+        };
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            setPersistence,
+            browserLocalPersistence,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            getDoc,
+            getDocs,
+            setDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            deleteField,
+            writeBatch,
+            onSnapshot,
+            query,
+            orderBy,
+            limit,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // =========================================================================
+        // === CONSTANTS & HELPERS ===
+        // =========================================================================
+        const TOTAL_APARTMENTS = 24;
+        const DEFAULT_MONTHLY_FEE = 200;
+        const DEFAULT_YEAR = 2027;
+        const INTERNAL_DOMAIN = "omara452.app";
+
+        const MONTHS_AR = [
+            "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+            "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+        ];
+
+        const METHOD_LABELS = {
+            instapay: "إنستا باي",
+            wallet: "محفظة إلكترونية",
+            cash: "كاش"
+        };
+
+        const METHOD_SHORT_LABELS = {
+            instapay: "إنستا باي",
+            wallet: "محفظة",
+            cash: "كاش"
+        };
+
+        const CATEGORY_CLASSES = {
+            "أسانسير": "cat-elevator",
+            "كهرباء السلم": "cat-electric",
+            "نظافة وحارس": "cat-clean",
+            "سباكة وموتور": "cat-plumb",
+            "أخرى": "cat-other"
+        };
+
+        const numFormatter = new Intl.NumberFormat("en-US");
+
+        function normalizeDigits(val) {
+            if (val === null || val === undefined) return "";
+            return String(val)
+                .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+                .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
+        }
+
+        function cleanNumericString(val) {
+            return normalizeDigits(val).replace(/[^\d]/g, "");
+        }
+
+        function formatMoney(amount) {
+            const n = Number(amount) || 0;
+            return numFormatter.format(Math.round(n));
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function getYearMonths(year = DEFAULT_YEAR) {
+            return MONTHS_AR.map((name, idx) => {
+                const m = String(idx + 1).padStart(2, "0");
+                return { key: `${year}-${m}`, name, label: `${name} ${year}`, index: idx };
+            });
+        }
+
+        function todayISO() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatDateAr(isoOrTs) {
+            if (!isoOrTs) return "";
+            let d;
+            if (typeof isoOrTs === "string") {
+                const parts = isoOrTs.split("-");
+                if (parts.length === 3) {
+                    d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+                } else {
+                    d = new Date(isoOrTs);
+                }
+            } else if (typeof isoOrTs.toDate === "function") {
+                d = isoOrTs.toDate();
+            } else {
+                d = new Date(isoOrTs);
+            }
+            if (Number.isNaN(d.getTime())) return "";
+            const day = d.getDate();
+            const month = MONTHS_AR[d.getMonth()];
+            const year = d.getFullYear();
+            return `${day} ${month} ${year}`;
+        }
+
+        function formatDateTimeAr(ts) {
+            if (!ts) return "الآن";
+            const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+            if (Number.isNaN(d.getTime())) return "الآن";
+            const day = d.getDate();
+            const month = MONTHS_AR[d.getMonth()];
+            const year = d.getFullYear();
+            let hours = d.getHours();
+            const mins = String(d.getMinutes()).padStart(2, "0");
+            const period = hours >= 12 ? "م" : "ص";
+            hours = hours % 12 || 12;
+            return `${day} ${month} ${year} • ${hours}:${mins} ${period}`;
+        }
+
+        function showToast(message, type = "default") {
+            const container = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            el.className = `toast ${type}`;
+            const iconSvg =
+                type === "success"
+                    ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`
+                    : type === "error"
+                        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`
+                        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`;
+            el.innerHTML = `${iconSvg}<span>${escapeHtml(message)}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+                el.style.opacity = "0";
+                el.style.transform = "translateY(-8px)";
+                setTimeout(() => el.remove(), 260);
+            }, 2800);
+        }
+
+        async function copyTextToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch {
+                    // fallback below
+                }
+            }
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.top = "-9999px";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            let ok = false;
+            try {
+                ok = document.execCommand("copy");
+            } catch {
+                ok = false;
+            }
+            ta.remove();
+            return ok;
+        }
+
+        function isFirebaseConfigured() {
+            return Boolean(
+                firebaseConfig.apiKey &&
+                !String(firebaseConfig.apiKey).includes("YOUR_") &&
+                firebaseConfig.projectId &&
+                !String(firebaseConfig.projectId).includes("YOUR_")
+            );
+        }
+
+        // =========================================================================
+        // === STATE & LISTENERS ===
+        // =========================================================================
+        const state = {
+            user: null,
+            adminName: "",
+            adminPhone: "",
+            adminsMap: {}, // uid -> { displayName, phone }
+            apartments: [], // array of 24 objects sorted 1..24
+            apartmentsLoaded: false,
+            expenses: [],
+            logs: [],
+            settings: {
+                walletNumber: "",
+                instapayAccount: "",
+                monthlyFee: DEFAULT_MONTHLY_FEE,
+                startYear: DEFAULT_YEAR
+            },
+            activeTab: "apartments",
+            searchQuery: "",
+            aptFilter: "all", // all | paid | unpaid
+            selectedAptNumber: null,
+            selectedMethod: "instapay", // instapay | wallet | cash
+            savedScrollY: 0,
+            isOnline: navigator.onLine,
+            fromCache: true,
+            busyKeys: new Set(),
+            unsubscribers: [],
+            confirmCallback: null
+        };
+
+        let app = null;
+        let auth = null;
+        let db = null;
+
+        if (isFirebaseConfigured()) {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            setPersistence(auth, browserLocalPersistence).catch(() => { });
+        }
+
+        function updateConnectionBadge() {
+            const badge = document.getElementById("connection-badge");
+            const text = document.getElementById("connection-text");
+            if (!badge || !text) return;
+
+            badge.classList.remove("syncing", "offline");
+            if (!state.isOnline) {
+                badge.classList.add("offline");
+                text.textContent = "غير متصل";
+            } else if (!state.apartmentsLoaded || state.fromCache) {
+                badge.classList.add("syncing");
+                text.textContent = "جاري المزامنة";
+            } else {
+                text.textContent = "متصل مباشر";
+            }
+        }
+
+        function clearListeners() {
+            state.unsubscribers.forEach((unsub) => {
+                try { unsub(); } catch { }
+            });
+            state.unsubscribers = [];
+        }
+
+        async function ensureInitialData() {
+            if (!db) return;
+            try {
+                const snap = await getDocs(collection(db, "apartments"));
+                if (snap.empty) {
+                    const batch = writeBatch(db);
+                    for (let i = 1; i <= TOTAL_APARTMENTS; i++) {
+                        const ref = doc(db, "apartments", String(i));
+                        batch.set(ref, {
+                            number: i,
+                            ownerName: `ساكن شقة ${i}`,
+                            payments: {}
+                        });
+                    }
+                    await batch.commit();
+                }
+
+                const settingsRef = doc(db, "settings", "general");
+                const settingsSnap = await getDoc(settingsRef);
+                if (!settingsSnap.exists()) {
+                    await setDoc(settingsRef, {
+                        walletNumber: "",
+                        instapayAccount: "",
+                        monthlyFee: DEFAULT_MONTHLY_FEE,
+                        startYear: DEFAULT_YEAR
+                    });
+                }
+            } catch (err) {
+                console.error("Init data error:", err);
+                showToast("تعذر تهيئة البيانات الأولية، تحقق من صلاحيات Firestore", "error");
+            }
+        }
+
+        function startRealtimeListeners() {
+            clearListeners();
+            if (!db || !state.user) return;
+
+            // 1. Apartments listener
+            const unsubApts = onSnapshot(
+                collection(db, "apartments"),
+                { includeMetadataChanges: true },
+                (snap) => {
+                    state.fromCache = snap.metadata.fromCache;
+                    state.apartmentsLoaded = true;
+                    const list = [];
+                    snap.forEach((d) => {
+                        const data = d.data();
+                        const num = Number(data.number || d.id);
+                        list.push({
+                            number: num,
+                            ownerName: data.ownerName || `ساكن شقة ${num}`,
+                            payments: data.payments || {}
+                        });
+                    });
+                    list.sort((a, b) => a.number - b.number);
+                    state.apartments = list;
+
+                    updateConnectionBadge();
+                    renderDashboardAndApartments();
+                    if (state.selectedAptNumber !== null) {
+                        renderApartmentDetail();
+                    }
+                    if (state.activeTab === "logs") {
+                        renderAdminSummaryStrip();
+                    }
+                },
+                (err) => {
+                    console.error("Apartments listener error:", err);
+                    showToast("خطأ في مزامنة بيانات الشقق", "error");
+                }
+            );
+
+            // 2. Expenses listener
+            const unsubExpenses = onSnapshot(
+                query(collection(db, "expenses"), orderBy("createdAt", "desc")),
+                (snap) => {
+                    const list = [];
+                    snap.forEach((d) => {
+                        list.push({ id: d.id, ...d.data() });
+                    });
+                    // Sort primarily by date desc, then createdAt desc
+                    list.sort((a, b) => {
+                        const da = a.date || "";
+                        const dbDate = b.date || "";
+                        if (dbDate !== da) return dbDate.localeCompare(da);
+                        const ta = a.createdAt?.toMillis?.() ?? Date.now();
+                        const tb = b.createdAt?.toMillis?.() ?? Date.now();
+                        return tb - ta;
+                    });
+                    state.expenses = list;
+                    renderHeroBalance();
+                    renderExpensesTab();
+                    if (state.activeTab === "logs") {
+                        renderAdminSummaryStrip();
+                    }
+                },
+                (err) => {
+                    console.error("Expenses listener error:", err);
+                    showToast("خطأ في مزامنة المصروفات", "error");
+                }
+            );
+
+            // 3. Logs listener (latest 100)
+            const unsubLogs = onSnapshot(
+                query(collection(db, "logs"), orderBy("createdAt", "desc"), limit(100)),
+                (snap) => {
+                    const list = [];
+                    snap.forEach((d) => {
+                        list.push({ id: d.id, ...d.data() });
+                    });
+                    state.logs = list;
+                    renderLogsFeed();
+                },
+                (err) => {
+                    console.error("Logs listener error:", err);
+                }
+            );
+
+            // 4. Settings listener
+            const unsubSettings = onSnapshot(
+                doc(db, "settings", "general"),
+                (snap) => {
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        state.settings = {
+                            walletNumber: d.walletNumber || "",
+                            instapayAccount: d.instapayAccount || "",
+                            monthlyFee: Number(d.monthlyFee) || DEFAULT_MONTHLY_FEE,
+                            startYear: Number(d.startYear) || DEFAULT_YEAR
+                        };
+                    }
+                    syncSettingsInputsIfNotFocused();
+                    if (state.selectedAptNumber !== null) {
+                        renderApartmentDetail();
+                    }
+                },
+                (err) => {
+                    console.error("Settings listener error:", err);
+                }
+            );
+
+            // 5. Admins listener (for live display names)
+            const unsubAdmins = onSnapshot(
+                collection(db, "admins"),
+                (snap) => {
+                    const map = {};
+                    snap.forEach((d) => {
+                        map[d.id] = d.data();
+                    });
+                    state.adminsMap = map;
+                    if (state.user && map[state.user.uid]?.displayName) {
+                        state.adminName = map[state.user.uid].displayName;
+                        renderAdminIdentityUI();
+                    }
+                    if (state.activeTab === "logs") {
+                        renderAdminSummaryStrip();
+                    }
+                },
+                () => {
+                    // Silently ignore if Firestore rules only allow reading own admin doc
+                }
+            );
+
+            state.unsubscribers.push(unsubApts, unsubExpenses, unsubLogs, unsubSettings, unsubAdmins);
+        }
+
+        // =========================================================================
+        // === COMPUTED METRICS ===
+        // =========================================================================
+        function getStartYear() {
+            return state.settings.startYear || DEFAULT_YEAR;
+        }
+
+        function getMonthlyFee() {
+            return state.settings.monthlyFee || DEFAULT_MONTHLY_FEE;
+        }
+
+        function getApartmentYearStats(apt) {
+            const year = getStartYear();
+            const fee = getMonthlyFee();
+            const yearMonths = getYearMonths(year);
+            const payments = apt.payments || {};
+
+            let paidMonthsCount = 0;
+            let paidAmountYear = 0;
+            const unpaidMonths = [];
+
+            for (const m of yearMonths) {
+                const entry = payments[m.key];
+                if (entry && entry.paid) {
+                    paidMonthsCount++;
+                    paidAmountYear += Number(entry.amount) || fee;
+                } else {
+                    unpaidMonths.push(m);
+                }
+            }
+
+            const remainingMonths = 12 - paidMonthsCount;
+            const remainingAmount = remainingMonths * fee;
+            const firstUnpaid = unpaidMonths.length > 0 ? unpaidMonths[0] : null;
+
+            return {
+                paidMonthsCount,
+                paidAmountYear,
+                remainingMonths,
+                remainingAmount,
+                unpaidMonths,
+                firstUnpaid
+            };
+        }
+
+        function computeBuildingTotals() {
+            const year = getStartYear();
+            const fee = getMonthlyFee();
+            const yearPrefix = `${year}-`;
+
+            let totalCollected = 0;
+            let totalPaidMonths = 0;
+            let totalInstapay = 0;
+            let totalWallet = 0;
+            let totalCash = 0;
+            let apartmentsPaidCount = 0;
+
+            for (const apt of state.apartments) {
+                const payments = apt.payments || {};
+                let hasPaidThisYear = false;
+                for (const [key, entry] of Object.entries(payments)) {
+                    if (entry && entry.paid) {
+                        const amt = Number(entry.amount) || fee;
+                        totalCollected += amt;
+                        totalPaidMonths++;
+                        if (entry.method === "instapay") totalInstapay += amt;
+                        else if (entry.method === "wallet") totalWallet += amt;
+                        else if (entry.method === "cash") totalCash += amt;
+                        if (key.startsWith(yearPrefix)) hasPaidThisYear = true;
+                    }
+                }
+                if (hasPaidThisYear) apartmentsPaidCount++;
+            }
+
+            let totalExpenses = 0;
+            for (const exp of state.expenses) {
+                totalExpenses += Number(exp.amount) || 0;
+            }
+
+            const currentBalance = totalCollected - totalExpenses;
+
+            return {
+                currentBalance,
+                totalCollected,
+                totalPaidMonths,
+                totalExpenses,
+                totalInstapay,
+                totalWallet,
+                totalCash,
+                apartmentsPaidCount
+            };
+        }
+
+        // =========================================================================
+        // === AUTH ===
+        // =========================================================================
+        function extractPhoneFromUser(user) {
+            if (!user?.email) return "";
+            return user.email.split("@")[0] || "";
+        }
+
+        function mapAuthError(code) {
+            switch (code) {
+                case "auth/invalid-credential":
+                case "auth/user-not-found":
+                case "auth/wrong-password":
+                case "auth/invalid-email":
+                    return "رقم الموبايل أو الرقم السري غير صحيح";
+                case "auth/too-many-requests":
+                    return "تم إيقاف المحاولات مؤقتاً لكثرة الأخطاء، حاول بعد قليل";
+                case "auth/network-request-failed":
+                    return "تعذر الاتصال بالإنترنت، تأكد من الشبكة وحاول مرة أخرى";
+                case "auth/user-disabled":
+                    return "هذا الحساب غير مفعل حالياً";
+                default:
+                    return "تعذر تسجيل الدخول، تأكد من البيانات وحاول مرة أخرى";
+            }
+        }
+
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            const errBox = document.getElementById("login-error");
+            const submitBtn = document.getElementById("login-submit-btn");
+            errBox.classList.add("hidden");
+
+            if (!isFirebaseConfigured()) {
+                errBox.textContent = "يرجى إضافة إعدادات Firebase في ملف index.html أولاً";
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            const rawPhone = document.getElementById("login-phone").value;
+            const rawCode = document.getElementById("login-code").value;
+
+            const cleanPhone = cleanNumericString(rawPhone);
+            const normalizedCode = normalizeDigits(rawCode).replace(/\s+/g, "");
+
+            if (cleanPhone.length < 8) {
+                errBox.textContent = "من فضلك أدخل رقم موبايل صحيح";
+                errBox.classList.remove("hidden");
+                return;
+            }
+            if (normalizedCode.length < 6) {
+                errBox.textContent = "الرقم السري يجب أن يتكون من 6 أرقام";
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="spinner"></span><span>جاري الدخول...</span>`;
+
+            try {
+                await setPersistence(auth, browserLocalPersistence);
+                const internalEmail = `${cleanPhone}@${INTERNAL_DOMAIN}`;
+                await signInWithEmailAndPassword(auth, internalEmail, normalizedCode);
+                document.getElementById("login-code").value = "";
+            } catch (err) {
+                errBox.textContent = mapAuthError(err?.code);
+                errBox.classList.remove("hidden");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "تسجيل الدخول";
+            }
+        }
+
+        async function checkAndLoadAdminProfile(user) {
+            state.adminPhone = extractPhoneFromUser(user);
+            try {
+                const adminRef = doc(db, "admins", user.uid);
+                const snap = await getDoc(adminRef);
+                if (snap.exists() && snap.data().displayName && snap.data().displayName.trim()) {
+                    state.adminName = snap.data().displayName.trim();
+                    hideDisplayNameModal();
+                    renderAdminIdentityUI();
+                } else {
+                    state.adminName = "";
+                    showDisplayNameModal();
+                }
+            } catch (err) {
+                console.error("Load admin profile error:", err);
+                showDisplayNameModal();
+            }
+        }
+
+        function showDisplayNameModal() {
+            const modal = document.getElementById("modal-display-name");
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                document.getElementById("first-display-name-input").focus();
+            }, 120);
+        }
+
+        function hideDisplayNameModal() {
+            document.getElementById("modal-display-name").classList.add("hidden");
+        }
+
+        async function handleSaveFirstDisplayName(e) {
+            e.preventDefault();
+            const input = document.getElementById("first-display-name-input");
+            const btn = document.getElementById("save-first-name-btn");
+            const name = input.value.trim();
+
+            if (name.length < 2) {
+                showToast("من فضلك اكتب اسمك (حرفين على الأقل)", "warning");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span><span>جاري الحفظ...</span>`;
+
+            try {
+                await setDoc(
+                    doc(db, "admins", state.user.uid),
+                    {
+                        displayName: name,
+                        phone: state.adminPhone,
+                        updatedAt: serverTimestamp()
+                    },
+                    { merge: true }
+                );
+                state.adminName = name;
+                hideDisplayNameModal();
+                renderAdminIdentityUI();
+                showToast(`أهلاً بك يا ${name}`, "success");
+            } catch (err) {
+                console.error("Save display name error:", err);
+                showToast("تعذر حفظ الاسم، حاول مرة أخرى", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "حفظ والمتابعة";
+            }
+        }
+
+        function initAuthObserver() {
+            const loader = document.getElementById("initial-loader");
+            const authScreen = document.getElementById("auth-screen");
+            const appShell = document.getElementById("app-shell");
+
+            if (!isFirebaseConfigured()) {
+                document.getElementById("setup-banner").classList.remove("hidden");
+                loader.classList.add("hidden");
+                authScreen.classList.remove("hidden");
+                appShell.classList.add("hidden");
+                return;
+            }
+
+            onAuthStateChanged(auth, async (user) => {
+                loader.classList.add("hidden");
+                if (user) {
+                    state.user = user;
+                    authScreen.classList.add("hidden");
+                    appShell.classList.remove("hidden");
+                    updateConnectionBadge();
+                    await checkAndLoadAdminProfile(user);
+                    await ensureInitialData();
+                    startRealtimeListeners();
+                } else {
+                    clearListeners();
+                    state.user = null;
+                    state.adminName = "";
+                    state.apartments = [];
+                    state.apartmentsLoaded = false;
+                    state.expenses = [];
+                    state.logs = [];
+                    closeApartmentDetail(false);
+                    hideDisplayNameModal();
+                    appShell.classList.add("hidden");
+                    authScreen.classList.remove("hidden");
+                }
+            });
+        }
+
+        // =========================================================================
+        // === RENDER ===
+        // =========================================================================
+        function renderAdminIdentityUI() {
+            const name = state.adminName || "أدمن";
+            const greeting = document.getElementById("header-admin-greeting");
+            if (greeting) greeting.textContent = `أهلاً، ${name}`;
+
+            const avatar = document.getElementById("settings-avatar");
+            const nameDisplay = document.getElementById("settings-admin-name-display");
+            const phoneDisplay = document.getElementById("settings-admin-phone-display");
+            const nameInput = document.getElementById("settings-display-name");
+
+            if (avatar) avatar.textContent = name.charAt(0);
+            if (nameDisplay) nameDisplay.textContent = name;
+            if (phoneDisplay) phoneDisplay.textContent = state.adminPhone || "";
+            if (nameInput && document.activeElement !== nameInput) {
+                nameInput.value = name;
+            }
+        }
+
+        function syncSettingsInputsIfNotFocused() {
+            const walletInput = document.getElementById("settings-wallet-input");
+            const instapayInput = document.getElementById("settings-instapay-input");
+            if (walletInput && document.activeElement !== walletInput) {
+                walletInput.value = state.settings.walletNumber || "";
+            }
+            if (instapayInput && document.activeElement !== instapayInput) {
+                instapayInput.value = state.settings.instapayAccount || "";
+            }
+        }
+
+        function renderHeroBalance() {
+            const container = document.getElementById("hero-balance-container");
+            if (!container) return;
+
+            const t = computeBuildingTotals();
+            const year = getStartYear();
+            const balSign = t.currentBalance < 0 ? "-" : "";
+            const absBal = Math.abs(t.currentBalance);
+
+            container.innerHTML = `
+        <div class="hero-card">
+          <div class="hero-top-row">
+            <span class="hero-label">إجمالي المبلغ الموجود بالصندوق</span>
+            <span class="year-pill">صندوق ${year}</span>
+          </div>
+
+          <div class="hero-balance">
+            <span class="num">${balSign}${formatMoney(absBal)}</span>
+            <span class="currency">ج.م</span>
+          </div>
+
+          <div class="hero-substats">
+            <div class="substat-box">
+              <div class="substat-title">إجمالي التحصيل</div>
+              <div class="substat-value income"><span class="num">+${formatMoney(t.totalCollected)}</span> ج.م</div>
+              <div class="substat-meta">${t.totalPaidMonths} شهر مدفوع</div>
+            </div>
+
+            <div class="substat-box">
+              <div class="substat-title">إجمالي المصروفات</div>
+              <div class="substat-value expense"><span class="num">-${formatMoney(t.totalExpenses)}</span> ج.م</div>
+              <div class="substat-meta">${state.expenses.length} بند مصروف</div>
+            </div>
+          </div>
+
+          <div class="methods-bar">
+            <div class="method-stat">
+              <div class="method-stat-label">إنستا باي</div>
+              <div class="method-stat-val"><span class="num">${formatMoney(t.totalInstapay)}</span> ج.م</div>
+            </div>
+            <div class="method-stat">
+              <div class="method-stat-label">محفظة إلكترونية</div>
+              <div class="method-stat-val"><span class="num">${formatMoney(t.totalWallet)}</span> ج.م</div>
+            </div>
+            <div class="method-stat">
+              <div class="method-stat-label">كاش</div>
+              <div class="method-stat-val"><span class="num">${formatMoney(t.totalCash)}</span> ج.م</div>
+            </div>
+          </div>
+        </div>
+      `;
+        }
+
+        function renderApartmentsGrid() {
+            const grid = document.getElementById("apartments-grid");
+            if (!grid) return;
+
+            if (!state.apartmentsLoaded) return;
+
+            const allCount = state.apartments.length;
+            let paidCount = 0;
+            let unpaidCount = 0;
+
+            const enriched = state.apartments.map((apt) => {
+                const stats = getApartmentYearStats(apt);
+                if (stats.paidMonthsCount > 0) paidCount++;
+                else unpaidCount++;
+                return { apt, stats };
+            });
+
+            document.getElementById("count-all").textContent = String(allCount);
+            document.getElementById("count-paid").textContent = String(paidCount);
+            document.getElementById("count-unpaid").textContent = String(unpaidCount);
+
+            const q = normalizeDigits(state.searchQuery).trim().toLowerCase();
+
+            const filtered = enriched.filter(({ apt, stats }) => {
+                if (state.aptFilter === "paid" && stats.paidMonthsCount === 0) return false;
+                if (state.aptFilter === "unpaid" && stats.paidMonthsCount > 0) return false;
+                if (q) {
+                    const numStr = String(apt.number);
+                    const ownerLower = normalizeDigits(apt.ownerName || "").toLowerCase();
+                    const aptPhrase = `شقة ${numStr}`;
+                    if (!numStr.includes(q) && !ownerLower.includes(q) && !aptPhrase.includes(q)) {
+                        return false;
+                    }
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <div>لا توجد شقق مطابقة للبحث أو الفلتر الحالي</div>
+          </div>
+        `;
+                return;
+            }
+
+            grid.innerHTML = filtered
+                .map(({ apt, stats }) => {
+                    const cardClass =
+                        stats.paidMonthsCount === 12
+                            ? "apt-card has-paid full-paid"
+                            : stats.paidMonthsCount > 0
+                                ? "apt-card has-paid"
+                                : "apt-card";
+
+                    return `
+            <button type="button" class="${cardClass}" data-apt="${apt.number}">
+              <div class="apt-card-top">
+                <span class="apt-num-badge">شقة ${apt.number}</span>
+                <span class="apt-months-pill">${stats.paidMonthsCount} / 12 شهر</span>
+              </div>
+              <div class="apt-owner">${escapeHtml(apt.ownerName)}</div>
+              <div class="apt-card-bottom">
+                <span class="apt-paid-amount"><span class="num">${formatMoney(stats.paidAmountYear)}</span> ج.م</span>
+                <span class="apt-status-dot" aria-hidden="true"></span>
+              </div>
+            </button>
+          `;
+                })
+                .join("");
+        }
+
+        function renderDashboardAndApartments() {
+            renderHeroBalance();
+            renderApartmentsGrid();
+        }
+
+        function renderApartmentDetail() {
+            const apt = state.apartments.find((a) => a.number === state.selectedAptNumber);
+            if (!apt) return;
+
+            const year = getStartYear();
+            const fee = getMonthlyFee();
+            const stats = getApartmentYearStats(apt);
+            const yearMonths = getYearMonths(year);
+
+            document.getElementById("detail-apt-title").textContent = `شقة ${apt.number}`;
+            document.getElementById("detail-year-subtitle").textContent = `موقف الصيانة لعام ${year}`;
+            document.getElementById("detail-calendar-title").textContent = `جدول شهور ${year}`;
+            document.getElementById("detail-owner-name").textContent = apt.ownerName;
+            document.getElementById("detail-fee-label").textContent = formatMoney(fee);
+
+            const aptBusy = Array.from(state.busyKeys).some((k) => k.startsWith(`${apt.number}:`));
+
+            // Update quick pay button labels & disabled states
+            const q1 = document.getElementById("quick-pay-1");
+            const q2 = document.getElementById("quick-pay-2");
+            q1.textContent = `+ شهر (${formatMoney(fee)} ج.م)`;
+            q2.textContent = `+ شهرين (${formatMoney(fee * 2)} ج.م)`;
+            q1.disabled = aptBusy || stats.remainingMonths < 1;
+            q2.disabled = aptBusy || stats.remainingMonths < 2;
+
+            const customInput = document.getElementById("custom-pay-input");
+            customInput.placeholder = `مبلغ آخر (مضاعفات ${fee})`;
+            customInput.disabled = stats.remainingMonths === 0;
+            document.getElementById("custom-pay-btn").disabled = aptBusy || stats.remainingMonths === 0;
+            updateCustomPayHint();
+
+            // Summary Row
+            const firstUnpaidText = stats.firstUnpaid ? stats.firstUnpaid.label : "مكتمل ✓";
+            document.getElementById("detail-summary-row").innerHTML = `
+        <div class="stat-mini-card emerald">
+          <div class="stat-mini-label">دفع</div>
+          <div class="stat-mini-main">${stats.paidMonthsCount} شهر</div>
+          <div class="stat-mini-sub"><span class="num">${formatMoney(stats.paidAmountYear)}</span> ج.م</div>
+        </div>
+        <div class="stat-mini-card ${stats.remainingMonths > 0 ? "amber" : "emerald"}">
+          <div class="stat-mini-label">متبقي في ${year}</div>
+          <div class="stat-mini-main">${stats.remainingMonths} شهر</div>
+          <div class="stat-mini-sub"><span class="num">${formatMoney(stats.remainingAmount)}</span> ج.م</div>
+        </div>
+        <div class="stat-mini-card ${stats.firstUnpaid ? "" : "emerald"}">
+          <div class="stat-mini-label">أول شهر غير مدفوع</div>
+          <div class="stat-mini-main" style="font-size: 13.5px;">${escapeHtml(firstUnpaidText)}</div>
+          <div class="stat-mini-sub">${stats.firstUnpaid ? "مستحق" : "سدد السنة"}</div>
+        </div>
+      `;
+
+            // Sync method pills active state
+            document.querySelectorAll("#pay-method-pills .method-pill").forEach((pill) => {
+                pill.classList.toggle("active", pill.dataset.method === state.selectedMethod);
+            });
+
+            // 12-Month Calendar Grid
+            const grid = document.getElementById("detail-months-grid");
+            grid.innerHTML = yearMonths
+                .map((m) => {
+                    const entry = apt.payments?.[m.key];
+                    const isPaid = Boolean(entry && entry.paid);
+                    const isBusy = state.busyKeys.has(`${apt.number}:${m.key}`);
+                    if (isPaid) {
+                        const methodShort = METHOD_SHORT_LABELS[entry.method] || "مدفوع";
+                        const recordedBy =
+                            (entry.adminUid && state.adminsMap[entry.adminUid]?.displayName) ||
+                            entry.adminName ||
+                            "أدمن";
+                        return `
+              <button type="button" class="month-tile paid" data-month-key="${m.key}" ${isBusy ? "disabled" : ""}>
+                <span class="month-check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span class="month-name">${m.name}</span>
+                <span class="month-method-tag">${escapeHtml(methodShort)}</span>
+                <span class="month-admin-tag">${escapeHtml(recordedBy)}</span>
+              </button>
+            `;
+                    }
+                    return `
+            <button type="button" class="month-tile" data-month-key="${m.key}" ${isBusy ? "disabled" : ""}>
+              <span class="month-name">${m.name}</span>
+              <span class="month-price"><span class="num">${formatMoney(fee)}</span> ج.م</span>
+              <span style="font-size: 11px; color: #94A3B8; font-weight: 600;">غير مدفوع</span>
+            </button>
+          `;
+                })
+                .join("");
+        }
+
+        function updateCustomPayHint() {
+            const hint = document.getElementById("custom-pay-hint");
+            const input = document.getElementById("custom-pay-input");
+            if (!hint || !input) return;
+
+            const apt = state.apartments.find((a) => a.number === state.selectedAptNumber);
+            if (!apt) {
+                hint.textContent = "";
+                return;
+            }
+
+            const raw = input.value.trim();
+            if (!raw) {
+                hint.textContent = "";
+                hint.className = "custom-pay-hint";
+                return;
+            }
+
+            const fee = getMonthlyFee();
+            const stats = getApartmentYearStats(apt);
+            const cleaned = cleanNumericString(raw);
+            const amount = Number(cleaned);
+
+            if (!cleaned || amount <= 0) {
+                hint.textContent = "أدخل مبلغاً صحيحاً أكبر من صفر";
+                hint.className = "custom-pay-hint err";
+                return;
+            }
+            if (amount % fee !== 0) {
+                hint.textContent = `المبلغ يجب أن يكون من مضاعفات ${fee} ج.م`;
+                hint.className = "custom-pay-hint err";
+                return;
+            }
+            const monthsNeeded = amount / fee;
+            if (monthsNeeded > stats.remainingMonths) {
+                hint.textContent = `المتبقي للشقة في ${getStartYear()} هو ${stats.remainingMonths} شهر فقط (${formatMoney(stats.remainingAmount)} ج.م)`;
+                hint.className = "custom-pay-hint err";
+                return;
+            }
+
+            const targetMonths = stats.unpaidMonths.slice(0, monthsNeeded).map((m) => m.name).join("، ");
+            hint.textContent = `يغطي ${monthsNeeded} ${monthsNeeded === 1 ? "شهر" : monthsNeeded === 2 ? "شهرين" : "شهور"}: ${targetMonths}`;
+            hint.className = "custom-pay-hint ok";
+        }
+
+        function renderExpensesTab() {
+            const totalVal = document.getElementById("expenses-total-val");
+            const countPill = document.getElementById("expenses-count-pill");
+            const listEl = document.getElementById("expenses-list");
+            if (!listEl) return;
+
+            const total = state.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+            totalVal.textContent = formatMoney(total);
+            countPill.textContent = `${state.expenses.length} مصروف`;
+
+            if (state.expenses.length === 0) {
+                listEl.innerHTML = `
+          <div class="empty-state">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/></svg>
+            <div>لا توجد مصروفات مسجلة حتى الآن</div>
+          </div>
+        `;
+                return;
+            }
+
+            listEl.innerHTML = state.expenses
+                .map((exp) => {
+                    const catClass = CATEGORY_CLASSES[exp.category] || "cat-other";
+                    const adminName =
+                        (exp.adminUid && state.adminsMap[exp.adminUid]?.displayName) ||
+                        exp.adminName ||
+                        "أدمن";
+                    return `
+            <div class="expense-item">
+              <div class="expense-info">
+                <div class="expense-top-meta">
+                  <span class="category-badge ${catClass}">${escapeHtml(exp.category || "أخرى")}</span>
+                  <span class="expense-date">${escapeHtml(formatDateAr(exp.date))}</span>
+                </div>
+                <div class="expense-desc">${escapeHtml(exp.description)}</div>
+                <div class="expense-admin">سجله: ${escapeHtml(adminName)}</div>
+              </div>
+              <div class="expense-right">
+                <span class="expense-amount"><span class="num">-${formatMoney(exp.amount)}</span> ج.م</span>
+                <button type="button" class="icon-btn-delete" data-delete-expense="${escapeHtml(exp.id)}" aria-label="حذف المصروف">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+                })
+                .join("");
+        }
+
+        function renderAdminSummaryStrip() {
+            const strip = document.getElementById("admin-summary-strip");
+            if (!strip) return;
+
+            const fee = getMonthlyFee();
+            const summary = new Map();
+
+            const getBucket = (uid, fallbackName) => {
+                const key = uid || fallbackName || "unknown";
+                const resolvedName = (uid && state.adminsMap[uid]?.displayName) || fallbackName || "أدمن";
+                if (!summary.has(key)) {
+                    summary.set(key, { name: resolvedName, collected: 0, expenses: 0 });
+                } else if (uid && state.adminsMap[uid]?.displayName) {
+                    summary.get(key).name = state.adminsMap[uid].displayName;
+                }
+                return summary.get(key);
+            };
+
+            // Seed current admin so they always appear
+            if (state.user && state.adminName) {
+                getBucket(state.user.uid, state.adminName);
+            }
+
+            // Sum collected from apartments
+            for (const apt of state.apartments) {
+                const payments = apt.payments || {};
+                for (const entry of Object.values(payments)) {
+                    if (entry && entry.paid) {
+                        const b = getBucket(entry.adminUid, entry.adminName);
+                        b.collected += Number(entry.amount) || fee;
+                    }
+                }
+            }
+
+            // Sum expenses
+            for (const exp of state.expenses) {
+                const b = getBucket(exp.adminUid, exp.adminName);
+                b.expenses += Number(exp.amount) || 0;
+            }
+
+            const items = Array.from(summary.values()).sort(
+                (a, b) => (b.collected + b.expenses) - (a.collected + a.expenses)
+            );
+
+            if (items.length === 0) {
+                strip.innerHTML = `<div class="empty-state" style="width: 100%; padding: 18px;">لا يوجد نشاط للأدمنز بعد</div>`;
+                return;
+            }
+
+            strip.innerHTML = items
+                .map(
+                    (item) => `
+            <div class="admin-summary-card">
+              <div class="admin-card-header">
+                <div class="admin-avatar">${escapeHtml(item.name.charAt(0))}</div>
+                <div class="admin-card-name">${escapeHtml(item.name)}</div>
+              </div>
+              <div class="admin-metric-row">
+                <span style="color: var(--text-secondary);">التحصيل</span>
+                <span class="text-emerald"><span class="num">+${formatMoney(item.collected)}</span> ج.م</span>
+              </div>
+              <div class="admin-metric-row">
+                <span style="color: var(--text-secondary);">المصروفات</span>
+                <span class="text-rose"><span class="num">-${formatMoney(item.expenses)}</span> ج.م</span>
+              </div>
+            </div>
+          `
+                )
+                .join("");
+        }
+
+        function renderLogsFeed() {
+            const feed = document.getElementById("logs-feed");
+            const countLabel = document.getElementById("logs-count-label");
+            if (!feed) return;
+
+            if (countLabel) {
+                countLabel.textContent = state.logs.length ? `آخر ${state.logs.length} عملية` : "";
+            }
+
+            if (state.logs.length === 0) {
+                feed.innerHTML = `
+          <div class="empty-state">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+            <div>لا توجد عمليات مسجلة في السجل حتى الآن</div>
+          </div>
+        `;
+                return;
+            }
+
+            const icons = {
+                payment: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+                unmark: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>`,
+                expense: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>`,
+                delete_expense: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>`,
+                owner_update: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`
+            };
+
+            feed.innerHTML = state.logs
+                .map((log) => {
+                    const type = log.type || "payment";
+                    const adminName =
+                        (log.adminUid && state.adminsMap[log.adminUid]?.displayName) ||
+                        log.adminName ||
+                        "أدمن";
+
+                    let amountPill = "";
+                    if (log.amount && Number(log.amount) > 0) {
+                        if (type === "payment") {
+                            amountPill = `<span class="pill-tag green"><span class="num">+${formatMoney(log.amount)}</span> ج.م</span>`;
+                        } else if (type === "expense") {
+                            amountPill = `<span class="pill-tag red"><span class="num">-${formatMoney(log.amount)}</span> ج.م</span>`;
+                        } else if (type === "unmark") {
+                            amountPill = `<span class="pill-tag amber"><span class="num">-${formatMoney(log.amount)}</span> ج.م</span>`;
+                        } else if (type === "delete_expense") {
+                            amountPill = `<span class="pill-tag green"><span class="num">+${formatMoney(log.amount)}</span> ج.م</span>`;
+                        }
+                    }
+
+                    const methodPill = log.method && METHOD_LABELS[log.method]
+                        ? `<span class="pill-tag slate">${escapeHtml(METHOD_LABELS[log.method])}</span>`
+                        : "";
+
+                    return `
+            <div class="log-item">
+              <div class="log-icon ${escapeHtml(type)}">${icons[type] || icons.payment}</div>
+              <div class="log-body">
+                <div class="log-message">${escapeHtml(log.message)}</div>
+                ${(amountPill || methodPill) ? `<div class="log-badges">${amountPill}${methodPill}</div>` : ""}
+                <div class="log-meta">
+                  <span>بواسطة: ${escapeHtml(adminName)}</span>
+                  <span>${escapeHtml(formatDateTimeAr(log.createdAt))}</span>
+                </div>
+              </div>
+            </div>
+          `;
+                })
+                .join("");
+        }
+
+        // =========================================================================
+        // === ACTIONS ===
+        // =========================================================================
+        function openConfirmModal({ title, message, confirmLabel = "تأكيد", danger = true, onConfirm }) {
+            document.getElementById("confirm-title").textContent = title;
+            document.getElementById("confirm-message").textContent = message;
+            const okBtn = document.getElementById("confirm-ok-btn");
+            okBtn.textContent = confirmLabel;
+            okBtn.className = `btn ${danger ? "btn-danger" : "btn-primary"}`;
+            state.confirmCallback = onConfirm;
+            document.getElementById("modal-confirm").classList.remove("hidden");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("modal-confirm").classList.add("hidden");
+            state.confirmCallback = null;
+        }
+
+        async function writeLog({ type, message, amount = null, method = null, apartmentNumber = null }) {
+            await addDoc(collection(db, "logs"), {
+                type,
+                message,
+                amount,
+                method,
+                apartmentNumber,
+                adminName: state.adminName || "أدمن",
+                adminUid: state.user.uid,
+                createdAt: serverTimestamp()
+            });
+        }
+
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            const tabs = ["apartments", "expenses", "logs", "settings"];
+            tabs.forEach((t) => {
+                document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+            });
+            document.querySelectorAll(".nav-btn").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.tab === tabName);
+            });
+
+            if (tabName === "logs") {
+                renderAdminSummaryStrip();
+                renderLogsFeed();
+            } else if (tabName === "expenses") {
+                renderExpensesTab();
+            } else if (tabName === "settings") {
+                renderAdminIdentityUI();
+                syncSettingsInputsIfNotFocused();
+            }
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        function openApartmentDetail(aptNumber) {
+            state.savedScrollY = window.scrollY;
+            state.selectedAptNumber = Number(aptNumber);
+            document.getElementById("owner-edit-form").classList.add("hidden");
+            document.getElementById("owner-display-mode").classList.remove("hidden");
+            document.getElementById("custom-pay-input").value = "";
+            document.getElementById("custom-pay-hint").textContent = "";
+
+            const detailView = document.getElementById("apt-detail-view");
+            detailView.classList.remove("hidden");
+            detailView.scrollTop = 0;
+            renderApartmentDetail();
+
+            // Support mobile browser back button smoothly
+            try {
+                history.pushState({ aptDetail: state.selectedAptNumber }, "");
+            } catch { }
+        }
+
+        function closeApartmentDetail(popHistory = true) {
+            const detailView = document.getElementById("apt-detail-view");
+            if (detailView.classList.contains("hidden")) return;
+
+            detailView.classList.add("hidden");
+            state.selectedAptNumber = null;
+
+            if (popHistory && history.state && history.state.aptDetail) {
+                try {
+                    history.back();
+                } catch { }
+            }
+
+            requestAnimationFrame(() => {
+                window.scrollTo({ top: state.savedScrollY, behavior: "instant" });
+            });
+        }
+
+        async function markMonthsPaid(aptNumber, monthsList) {
+            if (!monthsList.length) return;
+            const fee = getMonthlyFee();
+            const method = state.selectedMethod;
+            const lockKey = `${aptNumber}:${monthsList.map((m) => m.key).join(",")}`;
+            if (state.busyKeys.has(lockKey)) return;
+
+            state.busyKeys.add(lockKey);
+            monthsList.forEach((m) => state.busyKeys.add(`${aptNumber}:${m.key}`));
+            renderApartmentDetail();
+
+            try {
+                const updates = {};
+                for (const m of monthsList) {
+                    updates[`payments.${m.key}`] = {
+                        paid: true,
+                        amount: fee,
+                        method,
+                        adminName: state.adminName || "أدمن",
+                        adminUid: state.user.uid,
+                        paidAt: serverTimestamp()
+                    };
+                }
+
+                await updateDoc(doc(db, "apartments", String(aptNumber)), updates);
+
+                const totalAmt = monthsList.length * fee;
+                const monthsText = monthsList.map((m) => m.label).join("، ");
+                const msg =
+                    monthsList.length === 1
+                        ? `تحصيل شهر ${monthsText} من شقة ${aptNumber}`
+                        : `تحصيل ${monthsList.length} شهور (${monthsText}) من شقة ${aptNumber}`;
+
+                await writeLog({
+                    type: "payment",
+                    message: msg,
+                    amount: totalAmt,
+                    method,
+                    apartmentNumber: aptNumber
+                });
+
+                showToast(`تم تسجيل ${formatMoney(totalAmt)} ج.م لشقة ${aptNumber} ✓`, "success");
+            } catch (err) {
+                console.error("Mark paid error:", err);
+                showToast("تعذر تسجيل الدفعة، تأكد من الاتصال وحاول مرة أخرى", "error");
+            } finally {
+                state.busyKeys.delete(lockKey);
+                monthsList.forEach((m) => state.busyKeys.delete(`${aptNumber}:${m.key}`));
+                if (state.selectedAptNumber === aptNumber) renderApartmentDetail();
+            }
+        }
+
+        async function unmarkMonthPaid(aptNumber, monthObj, previousEntry) {
+            const lockKey = `${aptNumber}:${monthObj.key}`;
+            if (state.busyKeys.has(lockKey)) return;
+            state.busyKeys.add(lockKey);
+            renderApartmentDetail();
+
+            try {
+                await updateDoc(doc(db, "apartments", String(aptNumber)), {
+                    [`payments.${monthObj.key}`]: deleteField()
+                });
+
+                await writeLog({
+                    type: "unmark",
+                    message: `إلغاء دفع شهر ${monthObj.label} لشقة ${aptNumber}`,
+                    amount: Number(previousEntry?.amount) || getMonthlyFee(),
+                    method: previousEntry?.method || null,
+                    apartmentNumber: aptNumber
+                });
+
+                showToast(`تم إلغاء دفع شهر ${monthObj.label}`, "warning");
+            } catch (err) {
+                console.error("Unmark error:", err);
+                showToast("تعذر إلغاء الدفع، حاول مرة أخرى", "error");
+            } finally {
+                state.busyKeys.delete(lockKey);
+                if (state.selectedAptNumber === aptNumber) renderApartmentDetail();
+            }
+        }
+
+        async function handleQuickPay(count) {
+            const apt = state.apartments.find((a) => a.number === state.selectedAptNumber);
+            if (!apt) return;
+            const stats = getApartmentYearStats(apt);
+            if (stats.unpaidMonths.length < count) {
+                showToast(`المتبقي في ${getStartYear()} هو ${stats.unpaidMonths.length} شهر فقط`, "warning");
+                return;
+            }
+            const targets = stats.unpaidMonths.slice(0, count);
+            await markMonthsPaid(apt.number, targets);
+        }
+
+        async function handleCustomPaySubmit(e) {
+            e.preventDefault();
+            const apt = state.apartments.find((a) => a.number === state.selectedAptNumber);
+            if (!apt) return;
+
+            const input = document.getElementById("custom-pay-input");
+            const fee = getMonthlyFee();
+            const stats = getApartmentYearStats(apt);
+            const cleaned = cleanNumericString(input.value);
+            const amount = Number(cleaned);
+
+            if (!cleaned || amount <= 0) {
+                showToast("أدخل مبلغاً صحيحاً", "warning");
+                return;
+            }
+            if (amount % fee !== 0) {
+                showToast(`المبلغ يجب أن يكون من مضاعفات ${fee} ج.م`, "warning");
+                return;
+            }
+            const monthsCount = amount / fee;
+            if (monthsCount > stats.remainingMonths) {
+                showToast(`المبلغ أكبر من المتبقي للشقة في ${getStartYear()} (${formatMoney(stats.remainingAmount)} ج.م)`, "warning");
+                return;
+            }
+
+            const targets = stats.unpaidMonths.slice(0, monthsCount);
+            input.value = "";
+            updateCustomPayHint();
+            await markMonthsPaid(apt.number, targets);
+        }
+
+        async function handleSaveOwnerName(e) {
+            e.preventDefault();
+            const apt = state.apartments.find((a) => a.number === state.selectedAptNumber);
+            if (!apt) return;
+
+            const input = document.getElementById("owner-edit-input");
+            const btn = document.getElementById("save-owner-btn");
+            const newName = input.value.trim();
+
+            if (!newName) {
+                showToast("من فضلك اكتب اسم الساكن", "warning");
+                return;
+            }
+            if (newName === apt.ownerName) {
+                document.getElementById("owner-edit-form").classList.add("hidden");
+                document.getElementById("owner-display-mode").classList.remove("hidden");
+                return;
+            }
+
+            btn.disabled = true;
+            const oldName = apt.ownerName;
+
+            try {
+                await updateDoc(doc(db, "apartments", String(apt.number)), {
+                    ownerName: newName
+                });
+
+                await writeLog({
+                    type: "owner_update",
+                    message: `تعديل اسم ساكن شقة ${apt.number} من "${oldName}" إلى "${newName}"`,
+                    apartmentNumber: apt.number
+                });
+
+                document.getElementById("owner-edit-form").classList.add("hidden");
+                document.getElementById("owner-display-mode").classList.remove("hidden");
+                showToast("تم تحديث اسم الساكن ✓", "success");
+            } catch (err) {
+                console.error("Update owner error:", err);
+                showToast("تعذر تحديث الاسم، حاول مرة أخرى", "error");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function openExpenseModal() {
+            document.getElementById("expense-form").reset();
+            document.getElementById("exp-date").value = todayISO();
+            document.getElementById("modal-expense").classList.remove("hidden");
+        }
+
+        function closeExpenseModal() {
+            document.getElementById("modal-expense").classList.add("hidden");
+        }
+
+        async function handleAddExpense(e) {
+            e.preventDefault();
+            const category = document.getElementById("exp-category").value;
+            const description = document.getElementById("exp-description").value.trim();
+            const rawAmount = document.getElementById("exp-amount").value;
+            const date = document.getElementById("exp-date").value || todayISO();
+            const btn = document.getElementById("save-expense-btn");
+
+            const cleanedAmount = cleanNumericString(rawAmount);
+            const amount = Number(cleanedAmount);
+
+            if (!description) {
+                showToast("من فضلك اكتب وصف المصروف", "warning");
+                return;
+            }
+            if (!cleanedAmount || amount <= 0) {
+                showToast("من فضلك أدخل مبلغاً صحيحاً", "warning");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span><span>جاري الحفظ...</span>`;
+
+            try {
+                await addDoc(collection(db, "expenses"), {
+                    category,
+                    description,
+                    amount,
+                    date,
+                    adminName: state.adminName || "أدمن",
+                    adminUid: state.user.uid,
+                    createdAt: serverTimestamp()
+                });
+
+                await writeLog({
+                    type: "expense",
+                    message: `مصروف (${category}): ${description}`,
+                    amount
+                });
+
+                closeExpenseModal();
+                showToast(`تم تسجيل مصروف ${formatMoney(amount)} ج.م ✓`, "success");
+            } catch (err) {
+                console.error("Add expense error:", err);
+                showToast("تعذر حفظ المصروف، حاول مرة أخرى", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "حفظ المصروف";
+            }
+        }
+
+        async function handleDeleteExpense(expenseId) {
+            const exp = state.expenses.find((e) => e.id === expenseId);
+            if (!exp) return;
+
+            openConfirmModal({
+                title: "حذف المصروف",
+                message: `هل تريد حذف مصروف "${exp.description}" بقيمة ${formatMoney(exp.amount)} ج.م؟ سيتم إعادة المبلغ لرصيد الصندوق تلقائياً.`,
+                confirmLabel: "حذف المصروف",
+                danger: true,
+                onConfirm: async () => {
+                    try {
+                        await deleteDoc(doc(db, "expenses", expenseId));
+                        await writeLog({
+                            type: "delete_expense",
+                            message: `حذف مصروف (${exp.category}): ${exp.description}`,
+                            amount: Number(exp.amount) || 0
+                        });
+                        showToast("تم حذف المصروف وتحديث الرصيد", "warning");
+                    } catch (err) {
+                        console.error("Delete expense error:", err);
+                        showToast("تعذر حذف المصروف، حاول مرة أخرى", "error");
+                    }
+                }
+            });
+        }
+
+        async function handleUpdateOwnAdminName() {
+            const input = document.getElementById("settings-display-name");
+            const btn = document.getElementById("save-admin-name-btn");
+            const name = input.value.trim();
+
+            if (name.length < 2) {
+                showToast("الاسم يجب أن يكون حرفين على الأقل", "warning");
+                return;
+            }
+
+            btn.disabled = true;
+            try {
+                await setDoc(
+                    doc(db, "admins", state.user.uid),
+                    {
+                        displayName: name,
+                        phone: state.adminPhone,
+                        updatedAt: serverTimestamp()
+                    },
+                    { merge: true }
+                );
+                state.adminName = name;
+                renderAdminIdentityUI();
+                showToast("تم حفظ اسمك بنجاح ✓", "success");
+            } catch (err) {
+                console.error("Update admin name error:", err);
+                showToast("تعذر حفظ الاسم، حاول مرة أخرى", "error");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function handleSaveTransferAccounts() {
+            const walletVal = cleanNumericString(document.getElementById("settings-wallet-input").value);
+            const instapayVal = normalizeDigits(document.getElementById("settings-instapay-input").value).trim();
+            const btn = document.getElementById("save-transfer-btn");
+
+            btn.disabled = true;
+            try {
+                await setDoc(
+                    doc(db, "settings", "general"),
+                    {
+                        walletNumber: walletVal,
+                        instapayAccount: instapayVal,
+                        monthlyFee: getMonthlyFee(),
+                        startYear: getStartYear()
+                    },
+                    { merge: true }
+                );
+                showToast("تم حفظ حسابات التحويل ✓", "success");
+            } catch (err) {
+                console.error("Save settings error:", err);
+                showToast("تعذر حفظ بيانات التحويل", "error");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function handleCopyWhatsAppReport() {
+            const t = computeBuildingTotals();
+            const todayFormatted = formatDateAr(new Date());
+            const balSign = t.currentBalance < 0 ? "-" : "";
+            const lines = [
+                `🏢 *ملخص صندوق صيانة عمارة 452*`,
+                `📅 التاريخ: ${todayFormatted}`,
+                `━━━━━━━━━━━━━━`,
+                `💰 *الرصيد الحالي بالصندوق:* ${balSign}${formatMoney(Math.abs(t.currentBalance))} ج.م`,
+                `✅ *إجمالي التحصيل:* +${formatMoney(t.totalCollected)} ج.م (${t.totalPaidMonths} شهر)`,
+                `🔻 *إجمالي المصروفات:* -${formatMoney(t.totalExpenses)} ج.م`,
+                `━━━━━━━━━━━━━━`,
+                `📊 *تفصيل التحصيل حسب الطريقة:*`,
+                `• إنستا باي: ${formatMoney(t.totalInstapay)} ج.م`,
+                `• محفظة إلكترونية: ${formatMoney(t.totalWallet)} ج.م`,
+                `• كاش: ${formatMoney(t.totalCash)} ج.م`,
+                `━━━━━━━━━━━━━━`,
+                `🏠 *الشقق التي سددت في ${getStartYear()}:* ${t.apartmentsPaidCount} من ${TOTAL_APARTMENTS} شقة`
+            ];
+
+            if (state.settings.walletNumber || state.settings.instapayAccount) {
+                lines.push(`━━━━━━━━━━━━━━`);
+                lines.push(`💳 *بيانات التحويل:*`);
+                if (state.settings.instapayAccount) {
+                    lines.push(`• إنستا باي: ${state.settings.instapayAccount}`);
+                }
+                if (state.settings.walletNumber) {
+                    lines.push(`• محفظة إلكترونية: ${state.settings.walletNumber}`);
+                }
+            }
+
+            const ok = await copyTextToClipboard(lines.join("\n"));
+            if (ok) {
+                showToast("تم نسخ ملخص الصندوق لواتساب ✓", "success");
+            } else {
+                showToast("تعذر النسخ التلقائي على هذا المتصفح", "error");
+            }
+        }
+
+        // =========================================================================
+        // === EVENT BINDINGS & INIT ===
+        // =========================================================================
+        function bindEvents() {
+            // Online / Offline indicator
+            window.addEventListener("online", () => {
+                state.isOnline = true;
+                updateConnectionBadge();
+                showToast("تمت استعادة الاتصال بالإنترنت", "success");
+            });
+            window.addEventListener("offline", () => {
+                state.isOnline = false;
+                updateConnectionBadge();
+                showToast("انقطع الاتصال بالإنترنت", "warning");
+            });
+
+            // Browser back button closes Apartment Detail View
+            window.addEventListener("popstate", () => {
+                const detailView = document.getElementById("apt-detail-view");
+                if (!detailView.classList.contains("hidden")) {
+                    closeApartmentDetail(false);
+                }
+            });
+
+            // Login form
+            document.getElementById("login-form").addEventListener("submit", handleLoginSubmit);
+            document.getElementById("toggle-code-btn").addEventListener("click", () => {
+                const input = document.getElementById("login-code");
+                const isPass = input.type === "password";
+                input.type = isPass ? "text" : "password";
+                document.getElementById("eye-open-icon").classList.toggle("hidden", isPass);
+                document.getElementById("eye-closed-icon").classList.toggle("hidden", !isPass);
+            });
+
+            // First-time display name modal
+            document.getElementById("display-name-form").addEventListener("submit", handleSaveFirstDisplayName);
+
+            // Bottom navigation
+            document.querySelectorAll(".nav-btn").forEach((btn) => {
+                btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+            });
+
+            // Apartments search & filter
+            const searchInput = document.getElementById("apt-search-input");
+            const searchClear = document.getElementById("apt-search-clear");
+            searchInput.addEventListener("input", () => {
+                state.searchQuery = searchInput.value;
+                searchClear.classList.toggle("hidden", !state.searchQuery);
+                renderApartmentsGrid();
+            });
+            searchClear.addEventListener("click", () => {
+                searchInput.value = "";
+                state.searchQuery = "";
+                searchClear.classList.add("hidden");
+                renderApartmentsGrid();
+                searchInput.focus();
+            });
+
+            document.getElementById("apt-filter-pills").addEventListener("click", (e) => {
+                const pill = e.target.closest(".filter-pill");
+                if (!pill) return;
+                state.aptFilter = pill.dataset.filter;
+                document.querySelectorAll("#apt-filter-pills .filter-pill").forEach((p) => {
+                    p.classList.toggle("active", p === pill);
+                });
+                renderApartmentsGrid();
+            });
+
+            // Apartment cards click delegation
+            document.getElementById("apartments-grid").addEventListener("click", (e) => {
+                const card = e.target.closest(".apt-card");
+                if (!card) return;
+                openApartmentDetail(Number(card.dataset.apt));
+            });
+
+            // Apartment Detail View controls
+            document.getElementById("detail-back-btn").addEventListener("click", () => closeApartmentDetail(true));
+
+            document.getElementById("edit-owner-btn").addEventListener("click", () => {
+                const apt = state.apartments.find((a) => a.number === state.selectedAptNumber);
+                if (!apt) return;
+                const input = document.getElementById("owner-edit-input");
+                input.value = apt.ownerName;
+                document.getElementById("owner-display-mode").classList.add("hidden");
+                document.getElementById("owner-edit-form").classList.remove("hidden");
+                input.focus();
+            });
+
+            document.getElementById("cancel-owner-btn").addEventListener("click", () => {
+                document.getElementById("owner-edit-form").classList.add("hidden");
+                document.getElementById("owner-display-mode").classList.remove("hidden");
+            });
+
+            document.getElementById("owner-edit-form").addEventListener("submit", handleSaveOwnerName);
+
+            // Payment method selector
+            document.getElementById("pay-method-pills").addEventListener("click", (e) => {
+                const pill = e.target.closest(".method-pill");
+                if (!pill) return;
+                state.selectedMethod = pill.dataset.method;
+                document.querySelectorAll("#pay-method-pills .method-pill").forEach((p) => {
+                    p.classList.toggle("active", p === pill);
+                });
+            });
+
+            // Quick pay buttons
+            document.getElementById("quick-pay-1").addEventListener("click", () => handleQuickPay(1));
+            document.getElementById("quick-pay-2").addEventListener("click", () => handleQuickPay(2));
+
+            // Custom pay input & submit
+            document.getElementById("custom-pay-input").addEventListener("input", updateCustomPayHint);
+            document.getElementById("custom-pay-form").addEventListener("submit", handleCustomPaySubmit);
+
+            // 12-month calendar tile tap
+            document.getElementById("detail-months-grid").addEventListener("click", (e) => {
+                const tile = e.target.closest(".month-tile");
+                if (!tile || tile.disabled) return;
+
+                const apt = state.apartments.find((a) => a.number === state.selectedAptNumber);
+                if (!apt) return;
+
+                const monthKey = tile.dataset.monthKey;
+                const monthObj = getYearMonths(getStartYear()).find((m) => m.key === monthKey);
+                if (!monthObj) return;
+
+                const existing = apt.payments?.[monthKey];
+                if (existing && existing.paid) {
+                    const methodLabel = METHOD_LABELS[existing.method] || "";
+                    const recordedBy =
+                        (existing.adminUid && state.adminsMap[existing.adminUid]?.displayName) ||
+                        existing.adminName ||
+                        "أدمن";
+                    openConfirmModal({
+                        title: "إلغاء دفع الشهر",
+                        message: `هل تريد إلغاء دفع شهر ${monthObj.label} لشقة ${apt.number}؟ (مسجل بـ ${methodLabel} بواسطة ${recordedBy})`,
+                        confirmLabel: "إلغاء الدفع",
+                        danger: true,
+                        onConfirm: () => unmarkMonthPaid(apt.number, monthObj, existing)
+                    });
+                } else {
+                    markMonthsPaid(apt.number, [monthObj]);
+                }
+            });
+
+            // Expenses modal & list
+            document.getElementById("open-expense-modal-btn").addEventListener("click", openExpenseModal);
+            document.getElementById("close-expense-modal-btn").addEventListener("click", closeExpenseModal);
+            document.getElementById("cancel-expense-btn").addEventListener("click", closeExpenseModal);
+            document.getElementById("modal-expense").addEventListener("click", (e) => {
+                if (e.target.id === "modal-expense") closeExpenseModal();
+            });
+            document.getElementById("expense-form").addEventListener("submit", handleAddExpense);
+
+            document.getElementById("expenses-list").addEventListener("click", (e) => {
+                const btn = e.target.closest("[data-delete-expense]");
+                if (!btn) return;
+                handleDeleteExpense(btn.dataset.deleteExpense);
+            });
+
+            // Settings actions
+            document.getElementById("save-admin-name-btn").addEventListener("click", handleUpdateOwnAdminName);
+            document.getElementById("save-transfer-btn").addEventListener("click", handleSaveTransferAccounts);
+
+            document.getElementById("copy-wallet-btn").addEventListener("click", async () => {
+                const val = cleanNumericString(document.getElementById("settings-wallet-input").value);
+                if (!val) {
+                    showToast("لا يوجد رقم محفظة مسجل للنسخ", "warning");
+                    return;
+                }
+                const ok = await copyTextToClipboard(val);
+                showToast(ok ? "تم نسخ رقم المحفظة الإلكترونية ✓" : "تعذر النسخ", ok ? "success" : "error");
+            });
+
+            document.getElementById("copy-instapay-btn").addEventListener("click", async () => {
+                const val = document.getElementById("settings-instapay-input").value.trim();
+                if (!val) {
+                    showToast("لا يوجد حساب إنستا باي مسجل للنسخ", "warning");
+                    return;
+                }
+                const ok = await copyTextToClipboard(val);
+                showToast(ok ? "تم نسخ حساب إنستا باي ✓" : "تعذر النسخ", ok ? "success" : "error");
+            });
+
+            document.getElementById("copy-whatsapp-btn").addEventListener("click", handleCopyWhatsAppReport);
+
+            document.getElementById("signout-btn").addEventListener("click", () => {
+                openConfirmModal({
+                    title: "تسجيل الخروج",
+                    message: "هل تريد تسجيل الخروج من حسابك على هذا الجهاز؟",
+                    confirmLabel: "تسجيل الخروج",
+                    danger: true,
+                    onConfirm: async () => {
+                        try {
+                            await signOut(auth);
+                            showToast("تم تسجيل الخروج");
+                        } catch {
+                            showToast("تعذر تسجيل الخروج", "error");
+                        }
+                    }
+                });
+            });
+
+            // Confirmation modal
+            document.getElementById("confirm-close-btn").addEventListener("click", closeConfirmModal);
+            document.getElementById("confirm-cancel-btn").addEventListener("click", closeConfirmModal);
+            document.getElementById("modal-confirm").addEventListener("click", (e) => {
+                if (e.target.id === "modal-confirm") closeConfirmModal();
+            });
+            document.getElementById("confirm-ok-btn").addEventListener("click", async () => {
+                const cb = state.confirmCallback;
+                closeConfirmModal();
+                if (cb) await cb();
+            });
+        }
+
+        // Boot application
+        bindEvents();
+        initAuthObserver();
+    </script>
+</body>
+
+</html>
