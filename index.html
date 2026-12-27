@@ -2545,11 +2545,11 @@
             </button>
           </div>
 
-          <!-- Two Ready-to-Share WhatsApp Reports -->
+          <!-- Reports & Export (WhatsApp + Excel) -->
           <div class="card">
-            <h3 class="card-title">تقارير واتساب جاهزة</h3>
+            <h3 class="card-title">التقارير وتصدير البيانات</h3>
             <p class="helper-desc">
-              انسخ ملخص الصندوق أو كشف الشقق التفصيلي (1 إلى 24) منسقاً وجاهزاً للنشر مباشرة في جروب العمارة.
+              انسخ ملخص الصندوق أو كشف الشقق التفصيلي (1 إلى 24) لواتساب، أو صدّر ملف إكسيل شامل ومنسّق بجميع التفاصيل.
             </p>
             <div class="btn-stack">
               <button type="button" id="copy-whatsapp-btn" class="btn whatsapp-btn btn-full">
@@ -2568,6 +2568,17 @@
                   <path d="M3 18h.01" />
                 </svg>
                 نسخ كشف الشقق التفصيلي
+              </button>
+              <button type="button" id="export-excel-btn" class="btn btn-primary btn-full">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="M8 13h2" />
+                  <path d="M8 17h2" />
+                  <path d="M14 13h2" />
+                  <path d="M14 17h2" />
+                </svg>
+                تصدير كشف إكسيل (.xlsx)
               </button>
             </div>
           </div>
@@ -3194,6 +3205,7 @@
       isSavingFirstName: false,
       isSubmittingExpense: false,
       isConfirmBusy: false,
+      isExportingExcel: false,
       isExportingBackup: false,
       isRestoringBackup: false,
       busyKeys: new Set(),
@@ -4929,6 +4941,605 @@
     }
 
     // =========================================================================
+    // === EXCEL (.XLSX) EXPORT (LAZY-LOADED EXCELJS) ===
+    // =========================================================================
+    const EXCELJS_CDN_URL = "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";
+    let excelJsLoadPromise = null;
+
+    function loadExcelJS() {
+      if (window.ExcelJS) {
+        return Promise.resolve(window.ExcelJS);
+      }
+      if (excelJsLoadPromise) {
+        return excelJsLoadPromise;
+      }
+      if (!navigator.onLine) {
+        return Promise.reject(new Error("OFFLINE"));
+      }
+
+      excelJsLoadPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = EXCELJS_CDN_URL;
+        script.async = true;
+
+        const timer = setTimeout(() => {
+          excelJsLoadPromise = null;
+          script.remove();
+          reject(new Error("CDN_TIMEOUT"));
+        }, 15000);
+
+        script.onload = () => {
+          clearTimeout(timer);
+          if (window.ExcelJS) {
+            resolve(window.ExcelJS);
+          } else {
+            excelJsLoadPromise = null;
+            reject(new Error("EXCELJS_MISSING"));
+          }
+        };
+
+        script.onerror = () => {
+          clearTimeout(timer);
+          excelJsLoadPromise = null;
+          script.remove();
+          reject(new Error("CDN_ERROR"));
+        };
+
+        document.head.appendChild(script);
+      });
+
+      return excelJsLoadPromise;
+    }
+
+    function formatMonthKeyAr(monthKey) {
+      const m = /^(\d{4})-(\d{2})$/.exec(String(monthKey || ""));
+      if (!m) return String(monthKey || "");
+      const idx = Number(m[2]) - 1;
+      const monthName = MONTHS_AR[idx] || m[2];
+      return `${monthName} ${m[1]}`;
+    }
+
+    function getTimestampMillis(ts) {
+      if (!ts) return null;
+      if (typeof ts.toMillis === "function") return ts.toMillis();
+      if (typeof ts.toDate === "function") return ts.toDate().getTime();
+      const d = new Date(ts);
+      return Number.isNaN(d.getTime()) ? null : d.getTime();
+    }
+
+    function buildExcelWorkbook(ExcelJS) {
+      const year = getStartYear();
+      const fee = getMonthlyFee();
+      const yearMonths = getYearMonths(year);
+      const totals = computeBuildingTotals();
+      const exportDate = new Date();
+      const exportTimeStr = formatDateTimeAr(exportDate);
+      const exporterName = state.adminName || "أدمن";
+
+      const workbook = new ExcelJS.Workbook();
+      workbook.creator = `عمارة 452 — ${exporterName}`;
+      workbook.created = exportDate;
+      workbook.modified = exportDate;
+
+      const FONT_NAME = "Cairo";
+      const thinBorder = {
+        top: { style: "thin", color: { argb: "FFCBD5E1" } },
+        bottom: { style: "thin", color: { argb: "FFCBD5E1" } },
+        left: { style: "thin", color: { argb: "FFCBD5E1" } },
+        right: { style: "thin", color: { argb: "FFCBD5E1" } }
+      };
+      const totalBorder = {
+        top: { style: "medium", color: { argb: "FF0F766E" } },
+        bottom: { style: "double", color: { argb: "FF0F766E" } },
+        left: { style: "thin", color: { argb: "FFCBD5E1" } },
+        right: { style: "thin", color: { argb: "FFCBD5E1" } }
+      };
+
+      const styleBanner = (ws, colCount, titleText, subText) => {
+        ws.mergeCells(1, 1, 1, colCount);
+        const titleCell = ws.getCell(1, 1);
+        titleCell.value = titleText;
+        titleCell.font = { name: FONT_NAME, size: 14, bold: true, color: { argb: "FFFFFFFF" } };
+        titleCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0D5C56" } };
+        titleCell.alignment = { horizontal: "center", vertical: "middle" };
+        ws.getRow(1).height = 32;
+
+        ws.mergeCells(2, 1, 2, colCount);
+        const subCell = ws.getCell(2, 1);
+        subCell.value = subText;
+        subCell.font = { name: FONT_NAME, size: 10, bold: true, color: { argb: "FF115E59" } };
+        subCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF0FDFA" } };
+        subCell.alignment = { horizontal: "center", vertical: "middle" };
+        ws.getRow(2).height = 22;
+      };
+
+      const styleHeaderRow = (row, colCount) => {
+        row.height = 30;
+        for (let c = 1; c <= colCount; c++) {
+          const cell = row.getCell(c);
+          cell.font = { name: FONT_NAME, size: 11, bold: true, color: { argb: "FFFFFFFF" } };
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F766E" } };
+          cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
+          cell.border = thinBorder;
+        }
+      };
+
+      const styleTotalRow = (row, colCount) => {
+        row.height = 28;
+        for (let c = 1; c <= colCount; c++) {
+          const cell = row.getCell(c);
+          cell.font = { name: FONT_NAME, size: 11, bold: true, color: { argb: "FF0F172A" } };
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE2E8F0" } };
+          cell.alignment = { horizontal: "center", vertical: "middle" };
+          cell.border = totalBorder;
+        }
+      };
+
+      const styleEmptyRow = (ws, row, colCount) => {
+        ws.mergeCells(row.number, 1, row.number, colCount);
+        row.height = 28;
+        for (let c = 1; c <= colCount; c++) {
+          const cell = row.getCell(c);
+          cell.border = thinBorder;
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+        }
+        const first = row.getCell(1);
+        first.font = { name: FONT_NAME, size: 11, italic: true, color: { argb: "FF64748B" } };
+        first.alignment = { horizontal: "center", vertical: "middle" };
+      };
+
+      const aptByNum = new Map(state.apartments.map((a) => [a.number, a]));
+
+      // =======================================================================
+      // SHEET 1: كشف الشقق 2027 (Primary Matrix)
+      // =======================================================================
+      const ws1 = workbook.addWorksheet(`كشف الشقق ${year}`, {
+        views: [{ rightToLeft: true, state: "frozen", ySplit: 3 }]
+      });
+
+      const s1Headers = [
+        "رقم الشقة",
+        "اسم الساكن",
+        "الشهور المدفوعة",
+        "الشهور المتبقية",
+        "إجمالي المدفوع (ج.م)",
+        "المتبقي (ج.م)",
+        ...yearMonths.map((m) => m.label)
+      ];
+
+      styleBanner(
+        ws1,
+        s1Headers.length,
+        `صندوق صيانة عمارة 452 — كشف الشقق لعام ${year}`,
+        `تاريخ التصدير: ${exportTimeStr}   |   بواسطة: ${exporterName}`
+      );
+
+      const s1HeaderRow = ws1.addRow(s1Headers);
+      styleHeaderRow(s1HeaderRow, s1Headers.length);
+
+      ws1.columns = [
+        { width: 12 },
+        { width: 24 },
+        { width: 15 },
+        { width: 15 },
+        { width: 19 },
+        { width: 16 },
+        ...yearMonths.map(() => ({ width: 17 }))
+      ];
+
+      let totalPaidMonthsYear = 0;
+      let totalRemainingMonthsYear = 0;
+      let totalCollectedYear = 0;
+      let totalRemainingYear = 0;
+      const monthColSums = new Array(12).fill(0);
+
+      for (let i = 1; i <= TOTAL_APARTMENTS; i++) {
+        const apt = aptByNum.get(i) || { number: i, ownerName: `ساكن شقة ${i}`, payments: {} };
+        const stats = getApartmentYearStats(apt);
+        const payments = apt.payments || {};
+
+        totalPaidMonthsYear += stats.paidMonthsCount;
+        totalRemainingMonthsYear += stats.remainingMonths;
+        totalCollectedYear += stats.paidAmountYear;
+        totalRemainingYear += stats.remainingAmount;
+
+        const monthValues = yearMonths.map((m, idx) => {
+          const entry = payments[m.key];
+          if (entry && entry.paid === true) {
+            const amt = safePositiveNumber(entry.amount, fee);
+            monthColSums[idx] += amt;
+            const mLabel = METHOD_SHORT_LABELS[entry.method] || "مدفوع";
+            return `${formatMoney(amt)} - ${mLabel}`;
+          }
+          return "—";
+        });
+
+        const row = ws1.addRow([
+          i,
+          apt.ownerName,
+          stats.paidMonthsCount,
+          stats.remainingMonths,
+          stats.paidAmountYear,
+          stats.remainingAmount,
+          ...monthValues
+        ]);
+        row.height = 24;
+
+        row.eachCell((cell, colNum) => {
+          cell.border = thinBorder;
+          cell.font = { name: FONT_NAME, size: 10.5, color: { argb: "FF0F172A" } };
+          cell.alignment = {
+            horizontal: colNum === 2 ? "right" : "center",
+            vertical: "middle",
+            wrapText: colNum === 2
+          };
+
+          if (colNum === 1) {
+            cell.font = { name: FONT_NAME, size: 10.5, bold: true, color: { argb: "FF0F172A" } };
+          } else if (colNum === 3 || colNum === 4) {
+            cell.numFmt = "#,##0";
+          } else if (colNum === 5) {
+            cell.numFmt = "#,##0";
+            if (stats.paidAmountYear > 0) {
+              cell.font = { name: FONT_NAME, size: 10.5, bold: true, color: { argb: "FF065F46" } };
+            }
+          } else if (colNum === 6) {
+            cell.numFmt = "#,##0";
+            if (stats.remainingAmount > 0) {
+              cell.font = { name: FONT_NAME, size: 10.5, color: { argb: "FF64748B" } };
+            }
+          } else if (colNum >= 7) {
+            const mKey = yearMonths[colNum - 7].key;
+            const isPaid = Boolean(payments[mKey] && payments[mKey].paid === true);
+            if (isPaid) {
+              cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFD1FAE5" } };
+              cell.font = { name: FONT_NAME, size: 10, bold: true, color: { argb: "FF065F46" } };
+            } else {
+              cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+              cell.font = { name: FONT_NAME, size: 10, color: { argb: "FF94A3B8" } };
+            }
+          }
+        });
+      }
+
+      const s1TotalRow = ws1.addRow([
+        "الإجمالي",
+        "",
+        totalPaidMonthsYear,
+        totalRemainingMonthsYear,
+        Math.round(totalCollectedYear * 100) / 100,
+        Math.round(totalRemainingYear * 100) / 100,
+        ...monthColSums.map((sum) => Math.round(sum * 100) / 100)
+      ]);
+      ws1.mergeCells(s1TotalRow.number, 1, s1TotalRow.number, 2);
+      styleTotalRow(s1TotalRow, s1Headers.length);
+      s1TotalRow.getCell(3).numFmt = "#,##0";
+      s1TotalRow.getCell(4).numFmt = "#,##0";
+      s1TotalRow.getCell(5).numFmt = "#,##0";
+      s1TotalRow.getCell(6).numFmt = "#,##0";
+      for (let c = 7; c <= 18; c++) {
+        s1TotalRow.getCell(c).numFmt = '#,##0 "ج.م"';
+      }
+
+      // =======================================================================
+      // SHEET 2: تفاصيل المدفوعات (Itemized Payment Ledger)
+      // =======================================================================
+      const ws2 = workbook.addWorksheet("تفاصيل المدفوعات", {
+        views: [{ rightToLeft: true, state: "frozen", ySplit: 3 }]
+      });
+
+      const paymentRows = [];
+      for (let i = 1; i <= TOTAL_APARTMENTS; i++) {
+        const apt = aptByNum.get(i);
+        if (!apt) continue;
+        const payments = apt.payments || {};
+        for (const [mKey, entry] of Object.entries(payments)) {
+          if (!entry || entry.paid !== true) continue;
+          const amt = safePositiveNumber(entry.amount, fee);
+          const paidAtMs = getTimestampMillis(entry.paidAt);
+          const adminLabel =
+            (entry.adminUid && state.adminsMap[entry.adminUid]?.displayName) ||
+            entry.adminName ||
+            "أدمن";
+          paymentRows.push({
+            aptNumber: i,
+            ownerName: apt.ownerName,
+            monthKey: mKey,
+            monthLabel: formatMonthKeyAr(mKey),
+            amount: amt,
+            methodLabel: METHOD_LABELS[entry.method] || "غير محدد",
+            adminName: adminLabel,
+            paidAtMs,
+            paidAtText: paidAtMs ? formatDateTimeAr(new Date(paidAtMs)) : "غير مسجل"
+          });
+        }
+      }
+
+      paymentRows.sort((a, b) => {
+        if (a.paidAtMs !== null && b.paidAtMs !== null && b.paidAtMs !== a.paidAtMs) {
+          return b.paidAtMs - a.paidAtMs;
+        }
+        if (a.paidAtMs !== null && b.paidAtMs === null) return -1;
+        if (a.paidAtMs === null && b.paidAtMs !== null) return 1;
+        if (a.aptNumber !== b.aptNumber) return a.aptNumber - b.aptNumber;
+        return a.monthKey.localeCompare(b.monthKey);
+      });
+
+      styleBanner(
+        ws2,
+        7,
+        "صندوق صيانة عمارة 452 — تفاصيل المدفوعات المسجلة",
+        `عدد الدفعات المسجلة: ${paymentRows.length}   |   تاريخ التصدير: ${exportTimeStr}`
+      );
+
+      const s2HeaderRow = ws2.addRow([
+        "رقم الشقة",
+        "اسم الساكن",
+        "الشهر",
+        "المبلغ (ج.م)",
+        "طريقة الدفع",
+        "الأدمن المسجّل",
+        "تاريخ التسجيل"
+      ]);
+      styleHeaderRow(s2HeaderRow, 7);
+
+      ws2.columns = [
+        { width: 12 },
+        { width: 24 },
+        { width: 16 },
+        { width: 16 },
+        { width: 18 },
+        { width: 18 },
+        { width: 24 }
+      ];
+
+      let ledgerSum = 0;
+      if (paymentRows.length === 0) {
+        const emptyRow = ws2.addRow(["لا توجد مدفوعات مسجلة حتى الآن"]);
+        styleEmptyRow(ws2, emptyRow, 7);
+      } else {
+        paymentRows.forEach((p, idx) => {
+          ledgerSum += p.amount;
+          const row = ws2.addRow([
+            p.aptNumber,
+            p.ownerName,
+            p.monthLabel,
+            p.amount,
+            p.methodLabel,
+            p.adminName,
+            p.paidAtText
+          ]);
+          row.height = 24;
+          const isAlt = idx % 2 === 1;
+          row.eachCell((cell, colNum) => {
+            cell.border = thinBorder;
+            cell.font = { name: FONT_NAME, size: 10.5, color: { argb: "FF0F172A" } };
+            cell.alignment = {
+              horizontal: colNum === 2 ? "right" : "center",
+              vertical: "middle",
+              wrapText: colNum === 2
+            };
+            if (isAlt) {
+              cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+            }
+            if (colNum === 4) {
+              cell.numFmt = "#,##0";
+              cell.font = { name: FONT_NAME, size: 10.5, bold: true, color: { argb: "FF065F46" } };
+            }
+          });
+        });
+      }
+
+      const s2TotalRow = ws2.addRow([
+        "الإجمالي",
+        "",
+        `${paymentRows.length} دفعة`,
+        Math.round(ledgerSum * 100) / 100,
+        "",
+        "",
+        ""
+      ]);
+      ws2.mergeCells(s2TotalRow.number, 1, s2TotalRow.number, 2);
+      styleTotalRow(s2TotalRow, 7);
+      s2TotalRow.getCell(4).numFmt = "#,##0";
+
+      // =======================================================================
+      // SHEET 3: المصروفات والصيانة (Expenses Ledger)
+      // =======================================================================
+      const ws3 = workbook.addWorksheet("المصروفات والصيانة", {
+        views: [{ rightToLeft: true, state: "frozen", ySplit: 3 }]
+      });
+
+      styleBanner(
+        ws3,
+        5,
+        "صندوق صيانة عمارة 452 — سجل المصروفات والصيانة",
+        `عدد بنود المصروفات: ${state.expenses.length}   |   تاريخ التصدير: ${exportTimeStr}`
+      );
+
+      const s3HeaderRow = ws3.addRow([
+        "التاريخ",
+        "البند",
+        "الوصف",
+        "المبلغ (ج.م)",
+        "الأدمن المسجّل"
+      ]);
+      styleHeaderRow(s3HeaderRow, 5);
+
+      ws3.columns = [
+        { width: 18 },
+        { width: 18 },
+        { width: 38 },
+        { width: 16 },
+        { width: 18 }
+      ];
+
+      let expensesSum = 0;
+      if (state.expenses.length === 0) {
+        const emptyRow = ws3.addRow(["لا توجد مصروفات مسجلة"]);
+        styleEmptyRow(ws3, emptyRow, 5);
+      } else {
+        state.expenses.forEach((exp, idx) => {
+          const amt = safePositiveNumber(exp.amount, 0);
+          expensesSum += amt;
+          const adminLabel =
+            (exp.adminUid && state.adminsMap[exp.adminUid]?.displayName) ||
+            exp.adminName ||
+            "أدمن";
+          const row = ws3.addRow([
+            formatDateAr(exp.date) || String(exp.date || "—"),
+            exp.category || "أخرى",
+            exp.description || "—",
+            amt,
+            adminLabel
+          ]);
+          row.height = 24;
+          const isAlt = idx % 2 === 1;
+          row.eachCell((cell, colNum) => {
+            cell.border = thinBorder;
+            cell.font = { name: FONT_NAME, size: 10.5, color: { argb: "FF0F172A" } };
+            cell.alignment = {
+              horizontal: colNum === 3 ? "right" : "center",
+              vertical: "middle",
+              wrapText: colNum === 3
+            };
+            if (isAlt) {
+              cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+            }
+            if (colNum === 4) {
+              cell.numFmt = Number.isInteger(amt) ? "#,##0" : "#,##0.00";
+              cell.font = { name: FONT_NAME, size: 10.5, bold: true, color: { argb: "FFB91C1C" } };
+            }
+          });
+        });
+      }
+
+      const s3TotalRow = ws3.addRow([
+        "الإجمالي",
+        "",
+        `${state.expenses.length} مصروف`,
+        Math.round(expensesSum * 100) / 100,
+        ""
+      ]);
+      ws3.mergeCells(s3TotalRow.number, 1, s3TotalRow.number, 2);
+      styleTotalRow(s3TotalRow, 5);
+      s3TotalRow.getCell(4).numFmt = Number.isInteger(expensesSum) ? "#,##0" : "#,##0.00";
+
+      // =======================================================================
+      // SHEET 4: الملخص المالي (Executive Summary)
+      // =======================================================================
+      const ws4 = workbook.addWorksheet("الملخص المالي", {
+        views: [{ rightToLeft: true, state: "frozen", ySplit: 3 }]
+      });
+
+      styleBanner(
+        ws4,
+        2,
+        `صندوق صيانة عمارة 452 — الملخص المالي (${year})`,
+        `بواسطة: ${exporterName}   |   ${exportTimeStr}`
+      );
+
+      const s4HeaderRow = ws4.addRow(["البند", "القيمة"]);
+      styleHeaderRow(s4HeaderRow, 2);
+
+      ws4.columns = [{ width: 38 }, { width: 28 }];
+
+      const summaryRows = [
+        { label: "إجمالي التحصيل (ج.م)", value: totals.totalCollected, fmt: "#,##0", kind: "income" },
+        { label: "إجمالي المصروفات (ج.م)", value: totals.totalExpenses, fmt: Number.isInteger(totals.totalExpenses) ? "#,##0" : "#,##0.00", kind: "expense" },
+        { label: "صافي الرصيد الحالي بالصندوق (ج.م)", value: totals.currentBalance, fmt: Number.isInteger(totals.currentBalance) ? "#,##0" : "#,##0.00", kind: "balance" },
+        { label: "تحصيل إنستا باي (ج.م)", value: totals.totalInstapay, fmt: "#,##0" },
+        { label: "تحصيل المحفظة الإلكترونية (ج.م)", value: totals.totalWallet, fmt: "#,##0" },
+        { label: "تحصيل الكاش (ج.م)", value: totals.totalCash, fmt: "#,##0" },
+        { label: `عدد الشقق التي دفعت (من ${TOTAL_APARTMENTS})`, value: `${totals.apartmentsPaidCount} من ${TOTAL_APARTMENTS}` },
+        { label: `إجمالي الشهور المحصّلة (من ${TOTAL_APARTMENTS * 12})`, value: `${totalPaidMonthsYear} من ${TOTAL_APARTMENTS * 12}` },
+        { label: "قيمة الاشتراك الشهري (ج.م)", value: fee, fmt: "#,##0" },
+        { label: "تاريخ استخراج التقرير", value: exportTimeStr }
+      ];
+
+      summaryRows.forEach((item, idx) => {
+        const row = ws4.addRow([item.label, item.value]);
+        row.height = item.kind === "balance" ? 30 : 25;
+
+        const c1 = row.getCell(1);
+        const c2 = row.getCell(2);
+        c1.border = item.kind === "balance" ? totalBorder : thinBorder;
+        c2.border = item.kind === "balance" ? totalBorder : thinBorder;
+        c1.alignment = { horizontal: "right", vertical: "middle" };
+        c2.alignment = { horizontal: "center", vertical: "middle" };
+
+        if (item.fmt) c2.numFmt = item.fmt;
+
+        if (item.kind === "balance") {
+          const isNeg = totals.currentBalance < 0;
+          const fillArgb = isNeg ? "FFFEE2E2" : "FFD1FAE5";
+          const txtArgb = isNeg ? "FF991B1B" : "FF065F46";
+          c1.fill = { type: "pattern", pattern: "solid", fgColor: { argb: fillArgb } };
+          c2.fill = { type: "pattern", pattern: "solid", fgColor: { argb: fillArgb } };
+          c1.font = { name: FONT_NAME, size: 12, bold: true, color: { argb: txtArgb } };
+          c2.font = { name: FONT_NAME, size: 12, bold: true, color: { argb: txtArgb } };
+        } else {
+          const isAlt = idx % 2 === 1;
+          if (isAlt) {
+            c1.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+            c2.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+          }
+          c1.font = { name: FONT_NAME, size: 11, bold: true, color: { argb: "FF0F172A" } };
+          const valColor =
+            item.kind === "income"
+              ? "FF065F46"
+              : item.kind === "expense"
+                ? "FFB91C1C"
+                : "FF0F172A";
+          c2.font = { name: FONT_NAME, size: 11, bold: Boolean(item.kind), color: { argb: valColor } };
+        }
+      });
+
+      return workbook;
+    }
+
+    async function handleExportExcel() {
+      if (state.isExportingExcel) return;
+      const btn = document.getElementById("export-excel-btn");
+      const origHtml = btn.innerHTML;
+
+      state.isExportingExcel = true;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>جاري تجهيز ملف الإكسيل...</span>`;
+
+      try {
+        const ExcelJS = await loadExcelJS();
+        const workbook = buildExcelWorkbook(ExcelJS);
+        const buffer = await workbook.xlsx.writeBuffer();
+        const blob = new Blob([buffer], {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `omara-452-${getStartYear()}-${todayISO()}.xlsx`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        showToast("✓ تم تحميل ملف الإكسيل بنجاح", "success");
+      } catch (err) {
+        console.error("Excel export error:", err);
+        if (err?.message === "OFFLINE") {
+          showToast("لا يوجد اتصال بالإنترنت — يلزم الاتصال لتصدير ملف الإكسيل لأول مرة", "error");
+        } else {
+          showToast("تعذر إنشاء ملف الإكسيل، تأكد من الاتصال وحاول مرة أخرى", "error");
+        }
+      } finally {
+        state.isExportingExcel = false;
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    // =========================================================================
     // === JSON BACKUP & RESTORE ===
     // =========================================================================
     function serializeFirestoreValue(val) {
@@ -5513,6 +6124,7 @@
 
       document.getElementById("copy-whatsapp-btn").addEventListener("click", handleCopyWhatsAppSummary);
       document.getElementById("copy-whatsapp-details-btn").addEventListener("click", handleCopyWhatsAppApartmentsList);
+      document.getElementById("export-excel-btn").addEventListener("click", handleExportExcel);
 
       // JSON Backup & Restore
       const restoreFileInput = document.getElementById("restore-file-input");
