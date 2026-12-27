@@ -9,12 +9,30 @@ const STATIC_ASSETS = [
   "./icon-512.png"
 ];
 
+async function networkFirst(request, fallbackToIndex) {
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      cache.put(request, response.clone()).catch((err) => {
+        console.warn("SW cache put skipped:", err);
+      });
+    }
+    return response;
+  } catch (err) {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    if (fallbackToIndex) return caches.match("./index.html");
+    throw err;
+  }
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then((cache) => cache.addAll(STATIC_ASSETS))
-      .catch(() => {})
+      .catch((err) => console.warn("SW precache skipped:", err))
       .then(() => self.skipWaiting())
   );
 });
@@ -31,40 +49,18 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
+  const { request } = event;
+  if (request.method !== "GET") return;
 
-  const url = new URL(req.url);
+  const url = new URL(request.url);
 
-  // Never intercept cross-origin API/Firebase/Auth calls
+  // Never intercept cross-origin API, CDN, Firebase, or Auth requests
   if (url.origin !== self.location.origin) return;
 
-  // Network-First for navigations and HTML so GitHub Pages updates appear immediately
-  if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html")) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
-    );
-    return;
-  }
+  const isHtmlNav =
+    request.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith(".html");
 
-  // Network-First with cache fallback for manifest & local icons
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() => caches.match(req))
-  );
+  event.respondWith(networkFirst(request, isHtmlNav));
 });
